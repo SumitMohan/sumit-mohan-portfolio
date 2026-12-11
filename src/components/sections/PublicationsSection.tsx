@@ -1,245 +1,222 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { ChevronDown, BookOpen, FileText, GraduationCap, Copy, Check } from "lucide-react";
+import { FileText, GraduationCap, Copy, Check, Award, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
+import { SectionHeader, SegmentedTabs, StatusPill } from "@/components/ui/tactile-primitives";
 
 interface PublicationItem {
   title: string;
+  category: "sci" | "scopus" | "ugc";
+  categoryLabel: string;
   impact?: string;
-  year?: string;
-  venue?: string;
-  citation?: string;
+  year: string;
+  venue: string;
+  citation: string;
 }
 
-const publications = {
-  sci: [
-    {
-      title: "COVID-19 Impact Prediction Using Hybrid ML Models",
-      impact: "Impact Factor: 7",
-      year: "2021",
-      venue: "SCI-Indexed International Journal",
-      citation: "Mohan, S., et al. (2021). COVID-19 Impact Prediction Using Hybrid ML Models. International Journal of Advanced Research.",
-    },
-  ],
-  scopus: [
-    { 
-      title: "Self-Driving Car - Lane Detection and Collision Prevention",
-      year: "2022",
-      venue: "Scopus-Indexed Conference Proceedings",
-      citation: "Mohan, S., et al. (2022). Self-Driving Car - Lane Detection and Collision Prevention. IEEE/Scopus Indexed.",
-    },
-    { 
-      title: "COVID-19 Impact on Academics - A Sentiment Analysis Approach",
-      year: "2021",
-      venue: "Scopus-Indexed Journal of Educational Computing",
-      citation: "Mohan, S., et al. (2021). COVID-19 Impact on Academics - A Sentiment Analysis Approach. Scopus.",
-    },
-    { 
-      title: "Advanced Collision Prevention System Using Machine Vision",
-      year: "2020",
-      venue: "Scopus-Indexed Machine Vision Series",
-      citation: "Mohan, S., et al. (2020). Advanced Collision Prevention System Using Machine Vision. Scopus.",
-    },
-  ],
-  ugc: [
-    { 
-      title: "Optimized Dynamic Round Robin Scheduling",
-      year: "2019",
-      venue: "UGC-Care Approved Journal",
-      citation: "Mohan, S. (2019). Optimized Dynamic Round Robin Scheduling. UGC-Care Journal.",
-    },
-    { 
-      title: "Optimal Time Quantum Selection for Dynamic Round Robin",
-      year: "2018",
-      venue: "UGC-Care Approved Journal",
-      citation: "Mohan, S. (2018). Optimal Time Quantum Selection for Dynamic Round Robin. UGC-Care Journal.",
-    },
-  ],
+const allPublications: PublicationItem[] = [
+  {
+    title: "COVID-19 Impact Prediction Using Hybrid ML Models",
+    category: "sci",
+    categoryLabel: "SCI-Indexed",
+    impact: "Impact Factor: 7",
+    year: "2021",
+    venue: "SCI-Indexed International Journal",
+    citation:
+      "Mohan, S., et al. (2021). COVID-19 Impact Prediction Using Hybrid ML Models. International Journal of Advanced Research.",
+  },
+  {
+    title: "Self-Driving Car - Lane Detection and Collision Prevention",
+    category: "scopus",
+    categoryLabel: "Scopus-Indexed",
+    year: "2022",
+    venue: "Scopus-Indexed Conference Proceedings",
+    citation:
+      "Mohan, S., et al. (2022). Self-Driving Car - Lane Detection and Collision Prevention. IEEE/Scopus Indexed.",
+  },
+  {
+    title: "COVID-19 Impact on Academics - A Sentiment Analysis Approach",
+    category: "scopus",
+    categoryLabel: "Scopus-Indexed",
+    year: "2021",
+    venue: "Scopus-Indexed Journal of Educational Computing",
+    citation:
+      "Mohan, S., et al. (2021). COVID-19 Impact on Academics - A Sentiment Analysis Approach. Scopus.",
+  },
+  {
+    title: "Advanced Collision Prevention System Using Machine Vision",
+    category: "scopus",
+    categoryLabel: "Scopus-Indexed",
+    year: "2020",
+    venue: "Scopus-Indexed Machine Vision Series",
+    citation:
+      "Mohan, S., et al. (2020). Advanced Collision Prevention System Using Machine Vision. Scopus.",
+  },
+  {
+    title: "Optimized Dynamic Round Robin Scheduling",
+    category: "ugc",
+    categoryLabel: "UGC-Care",
+    year: "2019",
+    venue: "UGC-Care Approved Journal",
+    citation:
+      "Mohan, S. (2019). Optimized Dynamic Round Robin Scheduling. UGC-Care Journal.",
+  },
+  {
+    title: "Optimal Time Quantum Selection for Dynamic Round Robin",
+    category: "ugc",
+    categoryLabel: "UGC-Care",
+    year: "2018",
+    venue: "UGC-Care Approved Journal",
+    citation:
+      "Mohan, S. (2018). Optimal Time Quantum Selection for Dynamic Round Robin. UGC-Care Journal.",
+  },
+];
+
+const categoryTabs = [
+  { id: "all", label: "All Papers", count: 6 },
+  { id: "sci", label: "SCI-Indexed", count: 1 },
+  { id: "scopus", label: "Scopus", count: 3 },
+  { id: "ugc", label: "UGC-Care", count: 2 },
+];
+
+const categoryTone: Record<PublicationItem["category"], "gold" | "emerald" | "cobalt"> = {
+  sci: "gold",
+  scopus: "emerald",
+  ugc: "cobalt",
 };
 
 const PublicationsSection = () => {
   const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
-  const [openCategory, setOpenCategory] = useState<string | null>("sci");
+  const isInView = useInView(containerRef, { once: true, amount: 0.05 });
+  const [activeCategory, setActiveCategory] = useState<string>("all");
   const [copiedTitle, setCopiedTitle] = useState<string | null>(null);
 
-  const handleCopyCitation = (item: PublicationItem, e: React.MouseEvent) => {
-    e.stopPropagation();
-    const textToCopy = item.citation || `${item.title}. (${item.year}). ${item.venue}.`;
-    navigator.clipboard.writeText(textToCopy);
+  const visibleItems =
+    activeCategory === "all"
+      ? allPublications
+      : allPublications.filter((p) => p.category === activeCategory);
+
+  const handleCopyCitation = (item: PublicationItem) => {
+    navigator.clipboard.writeText(item.citation);
     setCopiedTitle(item.title);
     toast.success("Citation copied to clipboard!");
     setTimeout(() => setCopiedTitle(null), 2000);
   };
 
-  const categories = [
-    {
-      key: "sci",
-      title: "SCI-Indexed Publications",
-      badge: "High Impact Factor",
-      accentColor: "text-purple-600 dark:text-purple-400",
-      accentBg: "bg-purple-50 dark:bg-purple-500/10 border-purple-200 dark:border-purple-500/30",
-      items: publications.sci,
-    },
-    {
-      key: "scopus",
-      title: "Scopus-Indexed Publications",
-      badge: "Peer Reviewed",
-      accentColor: "text-cyan-600 dark:text-cyan-400",
-      accentBg: "bg-cyan-50 dark:bg-cyan-500/10 border-cyan-200 dark:border-cyan-500/30",
-      items: publications.scopus,
-    },
-    {
-      key: "ugc",
-      title: "UGC-Care Approved Papers",
-      badge: "Recognized Research",
-      accentColor: "text-blue-600 dark:text-blue-400",
-      accentBg: "bg-blue-50 dark:bg-blue-500/10 border-blue-200 dark:border-blue-500/30",
-      items: publications.ugc,
-    },
-  ];
-
   return (
-    <section id="publications" className="section-padding relative overflow-hidden bg-slate-50/50 dark:bg-[#07090E] transition-colors duration-300">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-10 w-[450px] h-[450px] bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
-
-      {/* Crisp dot grid pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] dark:bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-
+    <section
+      id="publications"
+      className="section-padding relative overflow-hidden bg-background transition-colors duration-300"
+    >
       <div className="section-container relative z-10" ref={containerRef}>
-        {/* Header */}
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-16"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-10"
         >
-          <motion.div
-            className="mb-4"
-            initial={{ opacity: 0, y: 15 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-          >
-            <span className="section-badge inline-flex items-center gap-1.5">
-              <GraduationCap className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-              Academic Contributions
-            </span>
-          </motion.div>
+          <SectionHeader
+            indexLabel="07"
+            eyebrow="Academic Contributions"
+            icon={GraduationCap}
+            className="mb-6 sm:mb-7"
+            title={
+              <>
+                Research &amp; <span className="ink-emerald">Publications</span>
+              </>
+            }
+            subtitle="Peer-reviewed papers spanning machine learning, computer vision, and sentiment analysis."
+          />
 
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-[2.6rem] font-bold text-slate-900 dark:text-white mb-5 leading-tight">
-            Research & <span className="bg-gradient-to-r from-cyan-600 via-sky-500 to-indigo-600 dark:from-cyan-400 dark:via-sky-300 dark:to-indigo-400 bg-clip-text text-transparent">Publications</span>
-          </h2>
-
-          <p className="text-base md:text-lg text-slate-600 dark:text-slate-300">
-            Peer-reviewed papers spanning machine learning, computer vision, and sentiment analysis.
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <SegmentedTabs
+              items={categoryTabs}
+              activeId={activeCategory}
+              onChange={setActiveCategory}
+              layoutId="pub-filter-tab"
+              tone="gold"
+            />
+            <a
+              href="https://scholar.google.com/citations?user=EVVD-Z0AAAAJ&hl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full tactile-card text-xs font-semibold text-foreground hover:border-[var(--surface-border-strong)] transition-colors"
+            >
+              <GraduationCap className="w-3.5 h-3.5 ink-emerald" />
+              <span>Google Scholar (100+ Citations)</span>
+              <ExternalLink className="w-3 h-3 text-muted-foreground" />
+            </a>
+          </div>
         </motion.div>
 
-        {/* Publications List */}
-        <div className="max-w-3xl mx-auto space-y-4">
-          {categories.map((cat, catIndex) => (
-            <motion.div
-              key={cat.key}
-              initial={{ opacity: 0, y: 25 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.15 + catIndex * 0.1 }}
-              className="rounded-2xl border border-slate-200/90 bg-white shadow-sm shadow-slate-200/50 dark:border-slate-700/60 dark:bg-slate-800/40 overflow-hidden"
-            >
-              {/* Category Header */}
-              <button
-                onClick={() => setOpenCategory(openCategory === cat.key ? null : cat.key)}
-                className="w-full flex items-center justify-between p-5 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors focus:outline-none"
-              >
-                <div className="flex items-center gap-4">
-                  <div className={`w-10 h-10 rounded-xl ${cat.accentBg} flex items-center justify-center border shadow-sm dark:shadow-none`}>
-                    <BookOpen className={`w-5 h-5 ${cat.accentColor}`} />
-                  </div>
-                  <div className="text-left">
-                    <h3 className="font-heading font-bold text-base text-slate-900 dark:text-white">{cat.title}</h3>
-                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{cat.badge}</span>
-                  </div>
-                </div>
-                <motion.div
-                  animate={{ rotate: openCategory === cat.key ? 180 : 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 dark:bg-slate-700 dark:border-slate-600 flex items-center justify-center text-slate-600 dark:text-slate-300"
+        {/* Publications Sheet */}
+        <div className="max-w-4xl mx-auto tactile-card rounded-3xl overflow-hidden">
+          <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 border-b border-[var(--surface-border)] bg-[var(--surface-canvas)]/70">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground">
+              Peer-Reviewed Index
+            </span>
+            <span className="font-mono text-xs text-muted-foreground tabular-nums">
+              {visibleItems.length} {visibleItems.length === 1 ? "paper" : "papers"}
+            </span>
+          </div>
+
+          <div className="divide-y divide-[var(--surface-border)]">
+            {visibleItems.map((item) => {
+              const isCopied = copiedTitle === item.title;
+              return (
+                <div
+                  key={item.title}
+                  className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 hover:bg-[var(--surface-hover)]/60 transition-colors"
                 >
-                  <ChevronDown className="w-4 h-4" />
-                </motion.div>
-              </button>
-
-              {/* Papers List */}
-              <motion.div
-                initial={false}
-                animate={{
-                  height: openCategory === cat.key ? "auto" : 0,
-                  opacity: openCategory === cat.key ? 1 : 0
-                }}
-                transition={{ duration: 0.3 }}
-                className="overflow-hidden"
-              >
-                <div className="px-5 pb-5 space-y-2.5">
-                  {cat.items.map((item, index) => {
-                    const isCopied = copiedTitle === item.title;
-                    return (
-                      <div
-                        key={index}
-                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200/80 dark:bg-slate-800/40 dark:border-slate-700/50 hover:border-cyan-500/40 transition-all duration-200"
-                      >
-                        <div className="flex items-start gap-3 flex-1">
-                          <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/80 dark:bg-slate-800 dark:border-slate-700 flex items-center justify-center shrink-0 mt-0.5">
-                            <FileText className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-semibold text-slate-900 dark:text-white leading-snug">
-                              {item.title}
-                            </p>
-                            <div className="flex flex-wrap items-center gap-2 mt-1.5">
-                              {item.venue && (
-                                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
-                                  {item.venue}
-                                </span>
-                              )}
-                              {item.year && (
-                                <span className="text-[10px] px-2 py-0.5 rounded bg-slate-200/70 text-slate-700 font-mono font-bold dark:bg-slate-700 dark:text-slate-200">
-                                  {item.year}
-                                </span>
-                              )}
-                              {item.impact && (
-                                <span className={`inline-flex items-center gap-1 text-xs font-bold ${cat.accentColor}`}>
-                                  ★ {item.impact}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Quick Citation Copy */}
-                        <button
-                          type="button"
-                          onClick={(e) => handleCopyCitation(item, e)}
-                          className="self-end sm:self-center px-3 py-1.5 rounded-lg border border-slate-200/80 bg-white hover:bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 text-xs font-medium transition-all duration-200 flex items-center gap-1.5 shrink-0 shadow-sm"
-                          title="Copy citation"
-                        >
-                          {isCopied ? (
-                            <>
-                              <Check className="w-3.5 h-3.5 text-emerald-500" />
-                              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Copied</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="w-3.5 h-3.5 opacity-60" />
-                              <span>Copy Citation</span>
-                            </>
-                          )}
-                        </button>
+                  <div className="flex items-start gap-3.5 flex-1 min-w-0">
+                    <div className="w-10 h-10 rounded-xl tactile-inset flex items-center justify-center shrink-0 mt-0.5">
+                      <FileText className="w-4 h-4 ink-emerald" />
+                    </div>
+                    <div className="min-w-0 space-y-1.5">
+                      <h3 className="font-heading text-sm sm:text-[15px] font-bold text-foreground leading-snug">
+                        {item.title}
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <StatusPill tone={categoryTone[item.category]}>
+                          {item.categoryLabel}
+                        </StatusPill>
+                        <span className="text-[11px] font-mono text-muted-foreground">
+                          {item.venue}
+                        </span>
+                        <span className="text-[10.5px] font-mono font-bold px-2 py-0.5 rounded-md pill-stone tabular-nums">
+                          {item.year}
+                        </span>
+                        {item.impact && (
+                          <StatusPill tone="gold">
+                            <Award className="w-3 h-3" />
+                            {item.impact}
+                          </StatusPill>
+                        )}
                       </div>
-                    );
-                  })}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopyCitation(item)}
+                    className="self-start sm:self-center inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] hover:bg-[var(--surface-recessed)] text-xs font-semibold text-foreground transition-colors shrink-0 shadow-xs"
+                  >
+                    {isCopied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 ink-emerald" />
+                        <span className="ink-emerald font-bold">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-muted-foreground" />
+                        <span>Copy Citation</span>
+                      </>
+                    )}
+                  </button>
                 </div>
-              </motion.div>
-            </motion.div>
-          ))}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

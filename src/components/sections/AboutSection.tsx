@@ -1,183 +1,178 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { BrainCircuit, Server, Rocket, ArrowUpRight, Cpu } from "lucide-react";
-import techPortrait from "/src/assets/sumit-tech-portrait.png";
+import portraitPhoto from "@/assets/sumit-photo-new.jpg";
+import { SectionHeader, StatusPill } from "@/components/ui/tactile-primitives";
+
+const pillars = [
+  {
+    icon: BrainCircuit,
+    title: "LLMs & Applied Logic",
+    description:
+      "Deep expertise in designing advanced Retrieval-Augmented Generation (RAG) pipelines and reasoning agents.",
+  },
+  {
+    icon: Server,
+    title: "Scalable MLOps",
+    description:
+      "Proficient in architecting low-latency microservices using FastAPI, vector databases, and cloud-native deployments.",
+  },
+  {
+    icon: Rocket,
+    title: "Zero-to-One Products",
+    description:
+      "Sole architect and creator of robust platforms like Astromology.com and the EdTech engine Code2Crack.",
+  },
+];
 
 const AboutSection = () => {
   const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
+  const isInView = useInView(containerRef, { once: true, amount: 0.05 });
 
   return (
-    <section id="about" className="section-padding relative overflow-hidden bg-slate-50/50 dark:bg-[#07090E] transition-colors duration-300">
-      {/* Background ambient lighting */}
-      <div className="absolute top-40 right-20 w-[400px] h-[400px] rounded-full bg-cyan-500/5 blur-[120px] pointer-events-none" />
-
-      {/* Crisp dot grid pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] dark:bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-
+    <section
+      id="about"
+      className="section-padding relative overflow-hidden bg-background transition-colors duration-300"
+    >
       <div className="section-container relative z-10" ref={containerRef}>
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-start">
-          {/* Left Side - Story & Experience */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Column: Narrative & Core Pillars */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            className="lg:col-span-7 min-w-0"
+            initial={{ opacity: 0, x: -24 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.6 }}
           >
-            <div className="mb-8">
-              <motion.span
-                className="section-badge mb-4 inline-flex items-center gap-1.5"
-                initial={{ opacity: 0, y: 15 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-              >
-                <Cpu className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-                About Me
-              </motion.span>
+            <SectionHeader
+              indexLabel="02"
+              eyebrow="About Me"
+              icon={Cpu}
+              align="left"
+              className="mb-6 sm:mb-7"
+              title={
+                <>
+                  Engineering Intelligent{" "}
+                  <span className="ink-emerald">AI Solutions</span>
+                </>
+              }
+            />
 
-              <h2 className="font-heading text-3xl md:text-4xl lg:text-[2.6rem] font-bold text-slate-900 dark:text-white mb-6 leading-[1.15]">
-                Engineering Intelligent{" "}
-                <span className="bg-gradient-to-r from-cyan-600 via-sky-500 to-indigo-600 dark:from-cyan-400 dark:via-sky-300 dark:to-indigo-400 bg-clip-text text-transparent">
-                  AI Solutions
-                </span>
-              </h2>
-
-              {/* Highlight Badges */}
-              <div className="flex flex-wrap items-center gap-2.5 mb-8">
-                <span className="px-3.5 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-800 dark:bg-purple-500/20 dark:border-purple-500/30 dark:text-purple-300 text-xs font-bold tracking-wide shadow-sm dark:shadow-none">
-                  PhD Candidate (ML)
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-800 dark:bg-cyan-500/20 dark:border-cyan-500/30 dark:text-cyan-300 text-xs font-bold tracking-wide shadow-sm dark:shadow-none">
-                  Published Researcher
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 dark:bg-blue-500/20 dark:border-blue-500/30 dark:text-blue-300 text-xs font-bold tracking-wide shadow-sm dark:shadow-none">
-                  GenAI Specialist
-                </span>
-              </div>
+            {/* Credential Badges */}
+            <div className="flex flex-wrap items-center gap-2 mb-6">
+              <StatusPill tone="gold">PhD Candidate (ML)</StatusPill>
+              <StatusPill tone="emerald">Published Researcher</StatusPill>
+              <StatusPill tone="cobalt">GenAI Specialist</StatusPill>
             </div>
 
-            {/* Main Narrative */}
-            <div className="space-y-6 text-slate-600 dark:text-slate-300 text-base leading-relaxed">
-              <p className="text-slate-800 dark:text-slate-200 font-medium">
-                With a strong foundation in deep learning and data science, I specialize in building scalable, production-ready AI architectures. My work bridges complex academic research with high-impact industrial applications.
-              </p>
+            <p className="text-foreground/90 text-base sm:text-[17px] leading-relaxed font-medium mb-7">
+              With a strong foundation in deep learning and data science, I specialize in
+              building scalable, production-ready AI architectures. My work bridges complex
+              academic research with high-impact industrial applications.
+            </p>
 
-              {/* Expertise Cards */}
-              <div className="flex flex-col gap-3.5 mt-8">
-                <div className="group flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm shadow-slate-200/50 hover:shadow-md hover:border-cyan-500/40 dark:bg-slate-800/40 dark:border-slate-700/60 dark:shadow-none transition-all duration-300 hover:-translate-y-0.5">
-                  <div className="w-11 h-11 rounded-xl bg-cyan-50 border border-cyan-200/70 dark:bg-cyan-500/10 dark:border-cyan-500/25 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <BrainCircuit className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
+            {/* 3 Tactile Architecture Pillar Cards */}
+            <div className="space-y-3">
+              {pillars.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.title}
+                    className="group tactile-card tactile-card-interactive rounded-2xl p-4 sm:p-5 flex items-start gap-4"
+                  >
+                    <div className="w-11 h-11 rounded-xl tactile-inset flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                      <Icon className="w-5 h-5 ink-emerald" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-heading font-bold text-foreground mb-1 text-sm tracking-wide uppercase">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {pillar.description}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-bold font-heading text-slate-900 dark:text-white mb-1.5 text-sm tracking-wide uppercase">LLMs & Applied Logic</h4>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Deep expertise in designing advanced Retrieval-Augmented Generation (RAG) pipelines and reasoning agents.</p>
-                  </div>
-                </div>
-
-                <div className="group flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm shadow-slate-200/50 hover:shadow-md hover:border-purple-500/40 dark:bg-slate-800/40 dark:border-slate-700/60 dark:shadow-none transition-all duration-300 hover:-translate-y-0.5">
-                  <div className="w-11 h-11 rounded-xl bg-purple-50 border border-purple-200/70 dark:bg-purple-500/10 dark:border-purple-500/25 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <Server className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold font-heading text-slate-900 dark:text-white mb-1.5 text-sm tracking-wide uppercase">Scalable MLOps</h4>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Proficient in architecting low-latency microservices using FastAPI, vector databases, and cloud-native deployments.</p>
-                  </div>
-                </div>
-
-                <div className="group flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm shadow-slate-200/50 hover:shadow-md hover:border-orange-500/40 dark:bg-slate-800/40 dark:border-slate-700/60 dark:shadow-none transition-all duration-300 hover:-translate-y-0.5">
-                  <div className="w-11 h-11 rounded-xl bg-orange-50 border border-orange-200/70 dark:bg-orange-500/10 dark:border-orange-500/25 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <Rocket className="w-5 h-5 text-orange-600 dark:text-orange-400" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold font-heading text-slate-900 dark:text-white mb-1.5 text-sm tracking-wide uppercase">Zero-to-One Products</h4>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Sole architect and creator of robust platforms like Astromology.com and the EdTech engine Code2Crack.</p>
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="mt-10"
-            >
+            <div className="mt-7">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-bold text-sm tracking-wide hover:gap-3 transition-all group"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="inline-flex items-center gap-2 ink-emerald font-bold text-sm tracking-wide hover:gap-2.5 transition-all group"
               >
-                <span className="relative">
-                  Explore My Architecture
-                  <span className="absolute -bottom-1 left-0 w-full h-[2px] bg-cyan-500/30 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-                </span>
+                <span>Explore My Production Platforms</span>
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
-            </motion.div>
+            </div>
           </motion.div>
 
-          {/* Right Side - Photo + Mission */}
-          <div className="space-y-6">
-            {/* Profile Image with premium treatment */}
-            <motion.div
-              className="flex justify-center lg:justify-end"
-              initial={{ opacity: 0, x: 30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <div className="relative group">
-                {/* Ambient Glow behind image */}
-                <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-cyan-500/20 to-indigo-500/20 blur-2xl opacity-50 dark:opacity-40" />
-
-                {/* Main Image Container */}
-                <div className="relative bg-white dark:bg-slate-800 p-2 rounded-2xl border border-slate-200/90 dark:border-slate-700/60 shadow-xl shadow-slate-200/60 dark:shadow-none">
+          {/* Right Column: Portrait & Mission Card */}
+          <motion.div
+            className="lg:col-span-5 space-y-5 min-w-0"
+            initial={{ opacity: 0, x: 24 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.12 }}
+          >
+            {/* Framed Portrait */}
+            <div className="relative max-w-md mx-auto lg:max-w-none">
+              <div className="tactile-card rounded-3xl p-2.5 sm:p-3 overflow-hidden">
+                <div className="relative aspect-square rounded-2xl overflow-hidden bg-[var(--surface-recessed)]">
                   <img
-                    src={techPortrait}
-                    alt="Sumit Mohan - GenAI Architect"
-                    className="relative w-full max-w-[350px] md:max-w-[400px] h-auto object-cover rounded-xl group-hover:scale-[1.01] transition-transform duration-700 shadow-sm"
+                    src={portraitPhoto}
+                    alt="Sumit Mohan - Principal GenAI & AI Systems Architect"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
-
-                {/* Floating badge */}
-                <motion.div
-                  className="absolute -bottom-3 -right-3 bg-white border border-slate-200/90 rounded-xl px-4 py-2.5 shadow-xl dark:bg-slate-800 dark:border-slate-700/60 backdrop-blur-sm"
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.6 }}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">Open to AI/GenAI Roles</span>
-                  </div>
-                </motion.div>
               </div>
-            </motion.div>
 
-            {/* Mission Card - Premium blockquote */}
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="rounded-2xl bg-white border border-slate-200/90 shadow-md shadow-slate-200/50 dark:bg-slate-800/50 dark:border-slate-700/60 relative overflow-hidden group hover:-translate-y-0.5 transition-all duration-300"
-            >
-              {/* Top gradient line */}
-              <div className="h-1 bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500 opacity-90" />
-
-              <div className="p-6 relative">
-                {/* Left accent bar */}
-                <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-cyan-500 to-indigo-500" />
-
-                <div className="pl-4">
-                  <h3 className="font-heading text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                    <Rocket className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
-                    My Mission
-                  </h3>
-                  <p className="text-slate-600 dark:text-slate-300 text-base italic leading-relaxed relative">
-                    <span className="text-4xl text-cyan-500/20 absolute -top-3 -left-2 font-serif">"</span>
-                    To build production-grade AI systems that solve real-world problems - from intelligent platforms like Astromology.com to scalable EdTech solutions that democratize learning at scale.
-                    <span className="text-4xl text-cyan-500/20 absolute -bottom-5 right-0 font-serif">"</span>
-                  </p>
+              {/* Floating Live Badge */}
+              <div className="absolute -bottom-3 right-3 sm:right-5 tactile-card rounded-2xl px-3.5 py-2 shadow-md">
+                <div className="flex items-center gap-2">
+                  <span className="relative flex h-2 w-2">
+                    <span
+                      className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                      style={{ backgroundColor: "var(--status-emerald-ink)" }}
+                    />
+                    <span
+                      className="relative inline-flex rounded-full h-2 w-2"
+                      style={{ backgroundColor: "var(--status-emerald-ink)" }}
+                    />
+                  </span>
+                  <span className="text-xs font-mono font-bold text-foreground">
+                    Open to AI / GenAI Roles
+                  </span>
                 </div>
               </div>
-            </motion.div>
-          </div>
+            </div>
+
+            {/* Editorial Mission Quote Card */}
+            <div className="tactile-card rounded-3xl p-5 sm:p-6 pt-7 relative overflow-hidden">
+              <div
+                className="absolute top-0 left-0 right-0 h-1"
+                style={{ backgroundColor: "var(--status-emerald-ink)" }}
+              />
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2">
+                  <Rocket className="w-4 h-4 ink-emerald" />
+                  <h3 className="font-heading text-base font-bold text-foreground">
+                    My Mission
+                  </h3>
+                </div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                  Principles
+                </span>
+              </div>
+              <blockquote className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed italic border-l-2 border-[var(--status-gold-border)] pl-4">
+                &ldquo;To build production-grade AI systems that solve real-world problems -
+                from intelligent platforms like Astromology.com to scalable EdTech solutions
+                that democratize learning at scale.&rdquo;
+              </blockquote>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

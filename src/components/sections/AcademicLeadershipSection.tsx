@@ -1,115 +1,180 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
+  Award,
   BookOpen,
-  Users,
-  FileCheck,
-  Briefcase,
+  ChartNoAxesColumnIncreasing,
+  ClipboardCheck,
   GraduationCap,
-  Building2,
-  Award
+  Handshake,
+  Users,
 } from "lucide-react";
+import academicLeadershipImg from "@/assets/academic-leadership.jpg";
+import { SectionHeader, StatusPill } from "@/components/ui/tactile-primitives";
 
 const leadershipAreas = [
   {
     icon: BookOpen,
-    title: "Curriculum Design",
-    description: "Industry-aligned curriculum development for UG-PG technical training delivery",
+    code: "CARD 01",
+    title: "Curriculum & Program Design",
+    description:
+      "Designing and refining industry-aligned technical curricula, programming courses and structured learning pathways for undergraduate and postgraduate programs.",
   },
   {
     icon: Users,
-    title: "Faculty Development",
-    description: "Training and coordination for academic excellence across departments",
+    code: "CARD 02",
+    title: "Faculty & Trainer Development",
+    description:
+      "Coordinating technical training initiatives, faculty development activities and knowledge-sharing programs to strengthen teaching effectiveness and technical capabilities.",
   },
   {
-    icon: FileCheck,
-    title: "Examination Operations",
-    description: "Center Superintendent role with compliance & academic logistics oversight",
+    icon: ClipboardCheck,
+    code: "CARD 03",
+    title: "Academic & Examination Administration",
+    description:
+      "Managing academic operations, examination responsibilities, institutional coordination and examination logistics with a focus on compliance and operational efficiency.",
   },
   {
-    icon: Briefcase,
-    title: "Training & Placement",
-    description: "Student career guidance, placement coordination, and industry engagement",
+    icon: ChartNoAxesColumnIncreasing,
+    code: "CARD 04",
+    title: "Training & Placement Operations",
+    description:
+      "Leading employability initiatives, placement preparation, technical training programs and structured assessments aligned with industry hiring requirements.",
   },
   {
     icon: GraduationCap,
-    title: "Student Mentorship",
-    description: "Placement readiness, technical interview preparation, and career development",
+    code: "CARD 05",
+    title: "Student Mentorship & Development",
+    description:
+      "Mentoring learners in programming, competitive coding, technical problem-solving and career preparation, with an emphasis on practical skills and placement readiness.",
   },
   {
-    icon: Building2,
-    title: "Industry Collaboration",
-    description: "Building partnerships for internships, projects, and hiring opportunities",
+    icon: Handshake,
+    code: "CARD 06",
+    title: "Industry Collaboration & Engagement",
+    description:
+      "Connecting academic learning with industry expectations through employability initiatives, practical projects, technical assessments and industry-oriented training.",
   },
+];
+
+const featuredMetrics = [
+  { value: "UG - PG", label: "Curriculum", highlight: false },
+  { value: "HOD", label: "Academic Leadership", highlight: false },
+  { value: "T&P", label: "Training & Placement", highlight: true },
 ];
 
 const AcademicLeadershipSection = () => {
   const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
+  const isInView = useInView(containerRef, { once: true, amount: 0.05 });
 
   return (
-    <section id="leadership" className="section-padding relative overflow-hidden bg-slate-50/50 dark:bg-[#07090E] transition-colors duration-300">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/3 right-1/4 w-[450px] h-[450px] bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
-
-      {/* Crisp dot grid pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] dark:bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-
+    <section
+      id="leadership"
+      className="section-padding relative overflow-hidden bg-background transition-colors duration-300"
+    >
       <div className="section-container relative z-10" ref={containerRef}>
-        {/* Header */}
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-14"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
         >
-          <motion.div
-            className="mb-4"
-            initial={{ opacity: 0, y: 15 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-          >
-            <span className="section-badge inline-flex items-center gap-1.5">
-              <Award className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-              Administrative Impact
-            </span>
-          </motion.div>
-
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-[2.6rem] font-bold text-slate-900 dark:text-white mb-5 leading-tight">
-            Academic & Institutional <span className="bg-gradient-to-r from-cyan-600 via-sky-500 to-indigo-600 dark:from-cyan-400 dark:via-sky-300 dark:to-indigo-400 bg-clip-text text-transparent">Leadership</span>
-          </h2>
-
-          <p className="text-base md:text-lg text-slate-600 dark:text-slate-300">
-            Key areas of administrative responsibility, curriculum innovation, and academic operations.
-          </p>
+          <SectionHeader
+            indexLabel="04"
+            eyebrow="Academic & Institutional Impact"
+            icon={Award}
+            title={
+              <>
+                Academic &amp; Institutional{" "}
+                <span className="ink-emerald">Leadership</span>
+              </>
+            }
+            subtitle="Driving academic excellence through curriculum development, technical training, institutional administration and industry-aligned student development."
+          />
         </motion.div>
 
-        {/* Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* Featured Academic & Technical Leadership Hero Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="tactile-card card-topline-emerald rounded-3xl overflow-hidden mb-8 sm:mb-10"
+        >
+          <div className="grid lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[300px] bg-[var(--surface-recessed)] overflow-hidden min-w-0">
+              <img
+                src={academicLeadershipImg}
+                alt="Sunlit university engineering lecture hall and technical curriculum study workspace"
+                loading="lazy"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+
+            <div className="lg:col-span-7 p-5 sm:p-7 md:p-8 flex flex-col justify-between gap-5 min-w-0">
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <StatusPill tone="gold">
+                    <Award className="w-3 h-3" />
+                    <span>Academic &amp; Technical Leadership</span>
+                  </StatusPill>
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    Higher Education &amp; Training
+                  </span>
+                </div>
+
+                <h3 className="font-heading text-xl sm:text-2xl md:text-[1.65rem] font-semibold text-foreground leading-snug">
+                  Connecting Academic Excellence with Industry-Ready Technical Skills
+                </h3>
+
+                <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
+                  Leading academic and technical training initiatives through curriculum development, faculty coordination, examination administration, student mentorship and placement-focused learning.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[var(--status-emerald-border)] ring-1 ring-inset ring-white/50 dark:ring-white/5 bg-[var(--surface-canvas)] grid grid-cols-3 divide-x divide-[var(--surface-border)] py-3 shadow-xs">
+                {featuredMetrics.map((metric) => (
+                  <div key={metric.label} className="px-1.5 sm:px-2 text-center min-w-0">
+                    <div
+                      className={`font-sans text-sm sm:text-lg font-bold leading-tight ${
+                        metric.highlight ? "ink-emerald" : "text-foreground"
+                      }`}
+                    >
+                      {metric.value}
+                    </div>
+                    <div className="font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-wider text-muted-foreground mt-1 leading-tight">
+                      {metric.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Six Academic Leadership Pillars Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
           {leadershipAreas.map((area, index) => {
             const IconComponent = area.icon;
             return (
               <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 25 }}
+                key={area.title}
+                initial={{ opacity: 0, y: 18 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative flex flex-col rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm shadow-slate-200/50 hover:shadow-xl dark:border-slate-700/60 dark:bg-slate-800/40 dark:shadow-none dark:hover:bg-slate-800/70 transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+                transition={{ duration: 0.45, delay: 0.12 + index * 0.05 }}
+                className="group tactile-card tactile-card-interactive rounded-2xl p-5 sm:p-6 flex items-start gap-3.5 h-full min-w-0"
               >
-                {/* Top gradient line */}
-                <div className="h-[2px] absolute top-0 left-0 right-0 bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-cyan-50 border border-cyan-200/70 dark:bg-cyan-500/10 dark:border-cyan-500/25 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
-                    <IconComponent className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
+                <div className="w-9 h-9 rounded-xl tactile-inset flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <IconComponent className="w-4 h-4 ink-emerald" />
+                </div>
+                <div className="min-w-0 space-y-1.5">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                    {area.code}
                   </div>
-                  <div>
-                    <h3 className="font-heading text-base font-bold text-slate-900 dark:text-white mb-2 leading-snug group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
-                      {area.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {area.description}
-                    </p>
-                  </div>
+                  <h3 className="font-heading text-base sm:text-[17px] font-semibold text-foreground leading-snug">
+                    {area.title}
+                  </h3>
+                  <p className="text-xs sm:text-[13.5px] text-muted-foreground leading-relaxed">
+                    {area.description}
+                  </p>
                 </div>
               </motion.div>
             );

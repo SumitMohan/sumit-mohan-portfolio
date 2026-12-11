@@ -19,8 +19,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Geist", "Inter", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
-        heading: ["Geist", "Inter", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+        sans: ["Outfit", "Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        serif: ['"Crimson Text"', "ui-serif", "Georgia", "Cambria", '"Times New Roman"', "Times", "serif"],
+        display: ['"Crimson Text"', "ui-serif", "Georgia", "Cambria", '"Times New Roman"', "Times", "serif"],
+        heading: ['"Crimson Text"', "ui-serif", "Georgia", "Cambria", '"Times New Roman"', "Times", "serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
       colors: {

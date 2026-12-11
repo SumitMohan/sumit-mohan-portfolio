@@ -1,9 +1,12 @@
 import { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Mail } from "lucide-react";
+import { Menu, X, Mail, Share2, FileText } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { AnimatePresence, motion } from "framer-motion";
 import { Logo } from "@/components/ui/Logo";
+import { StatusPill, TactileActionRow } from "@/components/ui/tactile-primitives";
+import { QuickConnectSheet } from "@/components/ui/QuickConnectSheet";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -16,22 +19,32 @@ const navLinks = [
 ];
 
 const Header = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHomePage = location.pathname === "/";
+  const isProjectsRoute = location.pathname.startsWith("/projects");
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isConnectOpen, setIsConnectOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      setIsScrolled(window.scrollY > 4);
 
-      // Active section detection
+      if (!isHomePage) {
+        setActiveSection(isProjectsRoute ? "projects" : "");
+        return;
+      }
+
       const sections = navLinks.map((l) => l.href.replace("#", ""));
       let current = "";
       for (const id of sections) {
         const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 200 && rect.bottom >= 100) {
+          if (rect.top <= 220 && rect.bottom >= 120) {
             current = id;
           }
         }
@@ -39,143 +52,208 @@ const Header = () => {
       setActiveSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isHomePage, isProjectsRoute]);
 
   const handleNavClick = (href: string) => {
     setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    element?.scrollIntoView({ behavior: "smooth" });
+    if (isHomePage) {
+      const element = document.querySelector(href);
+      element?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate(`/${href}`);
+    }
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "py-2 bg-white/90 dark:bg-[#07090E]/85 backdrop-blur-2xl shadow-sm border-b border-slate-200/80 dark:border-white/[0.06]"
-          : "py-2.5 sm:py-3 bg-transparent"
-      }`}
-    >
-      <div className="section-container">
-        <div className="flex items-center justify-between">
-          {/* Logo Brand Lockup */}
-          <a
-            href="#"
-            className="group focus:outline-none"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-          >
-            <div className="flex items-center gap-2.5 sm:gap-3 px-2.5 py-1.5 sm:px-3 rounded-xl border border-slate-200/80 bg-white/80 dark:bg-white/[0.04] dark:border-white/[0.08] shadow-sm backdrop-blur-md hover:border-cyan-500/30 transition-all duration-300">
-              {/* Logo Container */}
-              <div className="relative flex items-center justify-center w-8 h-8 rounded-lg border border-slate-800 bg-slate-900 dark:bg-white/[0.06] dark:border-white/[0.12] shadow-sm group-hover:scale-105 shrink-0 transition-all duration-300">
-                <Logo className="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
-              </div>
-
-              {/* Divider */}
-              <div className="h-5 w-px hidden sm:block bg-slate-200 dark:bg-white/[0.08] transition-colors duration-300" />
-
-              {/* Name & Title */}
-              <div className="flex flex-col items-center justify-center min-w-0 text-center">
-                <span className="text-[14.5px] sm:text-[15.5px] font-bold tracking-[-0.02em] leading-tight text-slate-900 dark:text-white transition-colors duration-300 whitespace-nowrap">
-                  Sumit Mohan
-                </span>
-                <span className="text-[8.5px] sm:text-[9.5px] font-mono font-semibold tracking-[0.14em] uppercase mt-0.5 leading-none text-cyan-600 dark:text-cyan-400 transition-colors duration-300 whitespace-nowrap">
-                  Principal GenAI & AI Systems Architect
-                </span>
-              </div>
-            </div>
-          </a>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center p-1 rounded-full border border-slate-200/80 bg-white/80 dark:bg-white/[0.04] dark:border-white/[0.08] shadow-sm backdrop-blur-md transition-all duration-300">
-            {navLinks.map((link) => {
-              const sectionId = link.href.replace("#", "");
-              const isActive = activeSection === sectionId;
-              return (
-                <button
-                  key={link.href}
-                  onClick={() => handleNavClick(link.href)}
-                  className={`relative px-3 py-1.5 sm:px-3.5 text-xs font-medium rounded-full transition-all duration-200 ${
-                    isActive
-                      ? "text-slate-950 dark:text-white font-semibold"
-                      : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="active-nav-pill"
-                      className="absolute inset-0 rounded-full bg-white shadow-sm border border-slate-200/90 dark:bg-white/[0.12] dark:border-white/[0.15]"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{link.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-2.5">
-            <ThemeToggle isScrolled={isScrolled} />
-            <Button
-              size="sm"
-              className="btn-gradient text-white font-semibold text-xs h-9 px-4 rounded-full shadow-[0_2px_8px_-2px_rgba(6,182,212,0.3)] hover:shadow-[0_4px_12px_-2px_rgba(6,182,212,0.4)] transition-all"
-              onClick={() => handleNavClick("#contact")}
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-xl transition-all duration-300 ${
+          isScrolled
+            ? "py-2 bg-background/95 border-b border-[var(--surface-border)] shadow-xs"
+            : "py-2.5 sm:py-3 bg-background/90 border-b border-[var(--surface-border)]"
+        }`}
+      >
+        <div className="section-container">
+          <div className="flex items-center justify-between gap-2">
+            {/* Brand Lockup */}
+            <a
+              href="/"
+              className="group focus:outline-none min-w-0"
+              onClick={(e) => {
+                e.preventDefault();
+                if (isHomePage) {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                } else {
+                  navigate("/");
+                }
+              }}
             >
-              <Mail className="w-3.5 h-3.5 mr-1.5" />
-              Get in Touch
-            </Button>
-          </div>
+              <div className="flex items-center gap-2.5 px-2.5 py-1.5 sm:px-3 rounded-2xl border border-[var(--status-emerald-border)] ring-1 ring-inset ring-white/60 dark:ring-white/5 bg-[var(--surface-card)] shadow-[var(--shadow-card)] hover:border-[var(--status-emerald-ink)]/55 transition-all duration-200 min-w-0">
+                <div className="relative flex items-center justify-center w-8 h-8 rounded-xl bg-primary text-primary-foreground shrink-0 group-hover:scale-105 transition-transform">
+                  <Logo className="w-5 h-5" />
+                </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2 rounded-lg border border-slate-200/80 bg-white/80 text-slate-900 shadow-sm dark:text-white dark:border-white/[0.08] dark:bg-white/[0.03] transition-all"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
+                <div className="h-5 w-px hidden sm:block bg-[var(--surface-border)] shrink-0" />
 
-        {/* Mobile Menu Modal */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div 
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.2 }}
-              className="md:hidden absolute top-full left-0 right-0 mt-2 mx-4 p-4 rounded-2xl bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur-2xl border border-slate-200/80 dark:border-white/[0.08] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)]"
+                <div className="flex flex-col min-w-0 pr-1">
+                  <span className="font-heading text-[16px] sm:text-[18px] font-bold tracking-[-0.015em] leading-none text-foreground truncate">
+                    Sumit Mohan
+                  </span>
+                  <span className="hidden sm:block text-[9px] font-mono font-semibold tracking-[0.1em] uppercase mt-0.5 leading-none ink-emerald truncate">
+                    Principal GenAI Architect
+                  </span>
+                  <span className="sm:hidden text-[8.5px] font-mono font-semibold tracking-[0.09em] uppercase mt-0.5 leading-none ink-emerald truncate">
+                    GenAI Architect
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            {/* Desktop Segmented Pill Navigation */}
+            <nav
+              aria-label="Primary Navigation"
+              className="hidden lg:flex items-center p-1 rounded-full border border-[var(--status-emerald-border)] ring-1 ring-inset ring-white/60 dark:ring-white/5 bg-[var(--surface-card)] shadow-[var(--shadow-card)]"
             >
-              <nav className="flex flex-col space-y-0.5">
-                {navLinks.map((link) => (
+              {navLinks.map((link) => {
+                const sectionId = link.href.replace("#", "");
+                const isActive = activeSection === sectionId;
+                return (
                   <button
                     key={link.href}
+                    type="button"
                     onClick={() => handleNavClick(link.href)}
-                    className="px-4 py-2.5 text-left text-slate-700 dark:text-slate-200 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-slate-50 dark:hover:bg-white/[0.03] rounded-xl transition-colors text-sm font-semibold"
+                    className={`relative px-3 py-1.5 text-xs font-semibold rounded-full transition-colors duration-200 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      isActive
+                        ? "text-[var(--status-gold-ink)]"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
                   >
-                    {link.label}
+                    {isActive && (
+                      <motion.div
+                        layoutId="active-nav-pill"
+                        className="absolute inset-0 rounded-full bg-[var(--status-gold-bg)] border border-[var(--status-gold-border)]"
+                        transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                      />
+                    )}
+                    <span className="relative z-10">{link.label}</span>
                   </button>
-                ))}
-                <div className="pt-3 border-t border-slate-100 dark:border-white/[0.06] mt-2 flex items-center gap-2">
+                );
+              })}
+            </nav>
+
+            {/* Desktop Actions */}
+            <div className="hidden lg:flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsConnectOpen(true)}
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--status-emerald-border)] ring-1 ring-inset ring-white/55 dark:ring-white/5 bg-[var(--surface-card)] text-muted-foreground hover:text-foreground hover:bg-[var(--surface-recessed)] hover:border-[var(--status-emerald-ink)]/55 shadow-xs transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label="Quick Connect and Share"
+                title="Quick Connect & Share"
+              >
+                <Share2 className="w-4 h-4" />
+              </button>
+              <ThemeToggle />
+              <Button
+                size="sm"
+                className="btn-obsidian font-semibold text-xs h-9 px-4 rounded-full"
+                onClick={() => handleNavClick("#contact")}
+              >
+                <Mail className="w-3.5 h-3.5" />
+                Get in Touch
+              </Button>
+            </div>
+
+            {/* Mobile & Tablet Actions */}
+            <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsConnectOpen(true)}
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--status-emerald-border)] ring-1 ring-inset ring-white/55 dark:ring-white/5 bg-[var(--surface-card)] text-foreground hover:bg-[var(--surface-recessed)] hover:border-[var(--status-emerald-ink)]/55 shadow-xs transition-colors"
+                aria-label="Quick Connect and Share"
+              >
+                <Share2 className="w-4 h-4" />
+              </button>
+              <ThemeToggle />
+              <button
+                type="button"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--status-emerald-border)] ring-1 ring-inset ring-white/55 dark:ring-white/5 bg-[var(--surface-card)] text-foreground hover:bg-[var(--surface-recessed)] hover:border-[var(--status-emerald-ink)]/55 shadow-xs transition-colors"
+                onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+                aria-label="Toggle navigation menu"
+                aria-expanded={isMobileMenuOpen}
+              >
+                {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile / Tablet Tactile Drawer */}
+          <AnimatePresence>
+            {isMobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -10, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10, scale: 0.98 }}
+                transition={{ duration: 0.18 }}
+                className="lg:hidden mt-2.5 p-4 rounded-3xl border border-[var(--surface-border)] bg-[var(--surface-card)] shadow-[var(--shadow-sheet)] max-h-[82vh] overflow-y-auto"
+              >
+                <div className="flex items-center justify-between px-1 pb-3 mb-3 border-b border-[var(--surface-border)]">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    Navigation Menu
+                  </span>
+                  <StatusPill tone="emerald" pulse>
+                    Available
+                  </StatusPill>
+                </div>
+
+                <nav className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  {navLinks.map((link) => {
+                    const sectionId = link.href.replace("#", "");
+                    const isActive = activeSection === sectionId;
+                    return (
+                      <button
+                        key={link.href}
+                        type="button"
+                        onClick={() => handleNavClick(link.href)}
+                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-semibold transition-all border ${
+                          isActive
+                            ? "bg-[var(--status-gold-bg)] border-[var(--status-gold-border)] text-[var(--status-gold-ink)]"
+                            : "bg-transparent border-transparent text-foreground hover:bg-[var(--surface-recessed)]"
+                        }`}
+                      >
+                        <span>{link.label}</span>
+                        <span className="font-mono text-[10px] opacity-60">#{sectionId}</span>
+                      </button>
+                    );
+                  })}
+                </nav>
+
+                <div className="mt-3 pt-3 border-t border-[var(--surface-border)] space-y-2">
+                  <TactileActionRow
+                    icon={FileText}
+                    label="Download Resume"
+                    sublabel="PDF Overview"
+                    href="/Resume.pdf"
+                    external
+                  />
                   <Button
-                    className="flex-1 btn-gradient text-white text-xs h-10 font-semibold rounded-xl shadow-md"
+                    className="w-full btn-obsidian rounded-2xl h-11 font-semibold text-sm"
                     onClick={() => handleNavClick("#contact")}
                   >
-                    <Mail className="w-4 h-4 mr-2" />
+                    <Mail className="w-4 h-4" />
                     Get in Touch
                   </Button>
-                  <ThemeToggle isScrolled={true} />
                 </div>
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </header>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </header>
+
+      <QuickConnectSheet open={isConnectOpen} onOpenChange={setIsConnectOpen} />
+    </>
   );
 };
 

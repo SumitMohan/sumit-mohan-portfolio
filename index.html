@@ -1,39 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sumit Mohan | GenAI Engineer | Data Scientist | AI Systems Builder</title>
-  <meta name="description"
-    content="Sumit Mohan - GenAI Engineer & Data Scientist with 7+ years building scalable AI systems, LLM-powered products, and intelligent applications. Creator of Astromology.com and Code2Crack.">
+  <title data-rh="true">Sumit Mohan | Principal GenAI &amp; AI Systems Architect</title>
+  <meta data-rh="true" name="description"
+    content="Sumit Mohan - Principal GenAI &amp; AI Systems Architect with 7+ years building production RAG pipelines, autonomous agents, and scalable AI platforms. Creator of Astromology.com and Code2Crack.">
   <meta name="author" content="Sumit Mohan">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('vite-ui-theme');
+        var theme = stored || 'light';
+        if (theme === 'system') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(theme);
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Enterprise Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
 
   <!-- Open Graph / Social Media -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://sumitmohan.com/" />
-  <meta property="og:title" content="Sumit Mohan | GenAI Engineer & Data Scientist" />
-  <meta property="og:description"
+  <meta data-rh="true" property="og:type" content="website" />
+  <meta data-rh="true" property="og:url" content="https://sumitmohan.com" />
+  <meta data-rh="true" property="og:title" content="Sumit Mohan | Principal GenAI &amp; AI Systems Architect" />
+  <meta data-rh="true" property="og:description"
     content="GenAI Engineer building production-grade AI systems with RAG pipelines, LLMs, and scalable architecture. Creator of Astromology.com and Code2Crack." />
 
   <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Sumit Mohan | GenAI Engineer & Data Scientist" />
-  <meta name="twitter:description"
+  <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+  <meta data-rh="true" name="twitter:title" content="Sumit Mohan | Principal GenAI &amp; AI Systems Architect" />
+  <meta data-rh="true" name="twitter:description"
     content="GenAI Engineer building production-grade AI systems with RAG pipelines, LLMs, and scalable architecture. Creator of Astromology.com and Code2Crack." />
-  <meta name="twitter:image" content="https://sumitmohan.com/hero-bg.png" />
-  <meta property="og:image" content="https://sumitmohan.com/hero-bg.png" />
+  <meta data-rh="true" name="twitter:image" content="https://sumitmohan.com/hero-bg.png" />
+  <meta data-rh="true" property="og:image" content="https://sumitmohan.com/hero-bg.png" />
 
   <!-- Canonical -->
-  <link rel="canonical" href="https://sumitmohan.com" />
+  <link data-rh="true" rel="canonical" href="https://sumitmohan.com" />
 
   <script type="application/ld+json">
   {
@@ -42,12 +56,12 @@
     "mainEntity": {
       "@type": "Person",
       "name": "Sumit Mohan",
-      "jobTitle": "GenAI Engineer & Data Scientist",
+      "jobTitle": "Principal GenAI & AI Systems Architect",
       "url": "https://sumitmohan.com",
       "sameAs": [
-        "https://www.linkedin.com/in/sumitmohan1991/",
-        "https://github.com/sumitmohan1",
-        "https://scholar.google.com/citations?user=EVVD-Z0AAAAJ"
+        "https://www.linkedin.com/in/sumit-mohan-dsa-expert/",
+        "https://github.com/SumitMohan",
+        "https://scholar.google.com/citations?user=EVVD-Z0AAAAJ&hl=en"
       ],
       "knowsAbout": ["Generative AI", "Machine Learning", "Data Science", "RAG Pipelines", "LLMs"],
       "alumniOf": {
