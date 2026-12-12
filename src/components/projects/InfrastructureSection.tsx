@@ -35,7 +35,11 @@ export const InfrastructureSection = ({ project }: InfrastructureSectionProps) =
           subtitle={project.infrastructure.summary}
         />
 
-        <div className="tactile-card rounded-3xl overflow-hidden">
+        <div
+          className={`tactile-card rounded-3xl overflow-hidden ${
+            project.themeVariant === "code2crack" ? "card-topline-cyan" : "card-topline-gold"
+          }`}
+        >
           <div className="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-7 py-4 border-b border-[var(--surface-border)] bg-[var(--surface-canvas)]">
             <span className="font-mono text-xs font-bold text-foreground">
               {project.infrastructure.deploymentModel}

@@ -1,15 +1,16 @@
 import type { CaseStudyData } from "./types";
 
-import overviewImg from "@/assets/case-studies/astromology/astro-overview.png";
+import overviewImg from "@/assets/case-studies/astromology/astro-overview.webp";
 import showcaseImg from "@/assets/case-studies/astromology/astro-showcase.png";
-import kundliImg from "@/assets/case-studies/astromology/astro-kundli.png";
-import numerologyImg from "@/assets/case-studies/astromology/astro-numerology.png";
-import palmistryImg from "@/assets/case-studies/astromology/astro-palmistry.png";
-import vaastuImg from "@/assets/case-studies/astromology/astro-vaastu.png";
+import kundliImg from "@/assets/case-studies/astromology/astro-kundli.webp";
+import numerologyImg from "@/assets/case-studies/astromology/astro-numerology.webp";
+import palmistryImg from "@/assets/case-studies/astromology/astro-palmistry.webp";
+import vaastuImg from "@/assets/case-studies/astromology/astro-vaastu.webp";
 import vaastu16Img from "@/assets/case-studies/astromology/astro-vaastu-16.png";
-import reportsImg from "@/assets/case-studies/astromology/astro-reports.png";
-import toolsImg from "@/assets/case-studies/astromology/astro-tools.png";
-import taraImg from "@/assets/case-studies/astromology/astro-tara.png";
+import reportsImg from "@/assets/case-studies/astromology/astro-reports.webp";
+import toolsImg from "@/assets/case-studies/astromology/astro-tools.webp";
+import taraImg from "@/assets/case-studies/astromology/astro-tara.webp";
+import technologyImg from "@/assets/case-studies/astromology/astro-technology.webp";
 
 export const astromologyCaseStudy: CaseStudyData = {
   id: "astromology",
@@ -30,12 +31,11 @@ export const astromologyCaseStudy: CaseStudyData = {
     statusBadge: "Live Production Platform",
     ownershipBadge: "100% Independent End-to-End Development",
     roleLabel: "Founder | Product Architect | Full-Stack & AI Engineer",
-    headline:
-      "Building a Computational Intelligence Platform for Personalized Astrology.",
+    headline: "Computational Intelligence for Personalized Astrology.",
     subheadline:
       "AI-Powered Astrology & Computational Intelligence Platform",
     overview:
-      "An independently engineered digital astrology ecosystem combining astronomical calculations via Swiss Ephemeris, traditional Vedic principles, Chaldean & Pythagorean numerology, computer-vision palmistry, spatial Vaastu, multi-domain hybrid RAG, and automated PDF reporting.",
+      "An independently engineered computational astrology platform combining Swiss Ephemeris calculations, Vedic Kundli, numerology, AI palmistry, Vaastu, and automated PDF reporting.",
     screenshot: {
       src: overviewImg,
       alt: "Astromology main platform interface featuring Vedic Kundli diamond chart and Tara AI widget",
@@ -674,18 +674,13 @@ export const astromologyCaseStudy: CaseStudyData = {
         "Tara AI consultation studio integrating Shastric standards, saved birth context, and multi-domain RAG retrieval.",
     },
     {
-      id: "astro-pdf-placeholder",
-      title: "Sample Generated PDF Dossier Pages",
-      category: "PDF Output",
-      alt: "Placeholder for rendered Astromology PDF report pages",
+      id: "astro-technology",
+      title: "Technology Stack & AI Architecture",
+      category: "Architecture",
+      src: technologyImg,
+      alt: "Astromology technology stack featuring Swiss Ephemeris, OpenAI Embeddings, pgvector, Supabase, and Oracle Cloud",
       caption:
-        "Rendered sample PDF dossier pages can be added after authenticated report generation.",
-      placeholder: {
-        title: "Sample Exported PDF Report Preview",
-        neededAsset: "src/assets/case-studies/astromology/astro-sample-pdf.png",
-        description:
-          "Export a generated Kundli or Hast Rekha PDF dossier from an authenticated session and save page screenshots to showcase multi-page print formatting.",
-      },
+        "End-to-end engineering architecture combining Swiss Ephemeris computation, OpenAI embeddings, pgvector hybrid RAG, Supabase, and Oracle Cloud infrastructure.",
     },
   ],
   homepageCard: {

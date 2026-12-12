@@ -1,4 +1,4 @@
-import { ShieldCheck, CheckCircle2, Compass, Lightbulb, Layers, Info } from "lucide-react";
+import { ShieldCheck, CheckCircle2, Compass, Lightbulb, Layers, Info, AlertTriangle } from "lucide-react";
 import { SectionHeader } from "@/components/ui/tactile-primitives";
 import type { CaseStudyData } from "@/data/projects/types";
 
@@ -27,45 +27,69 @@ export const ProjectOverview = ({ project }: ProjectOverviewProps) => {
 
         {/* Problem / Vision / Solution Triad */}
         <div className="grid md:grid-cols-3 gap-4 sm:gap-5">
-          <div className="tactile-card rounded-2xl p-5 sm:p-6 space-y-2.5 min-w-0">
-            <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-              <span className="w-6 h-6 rounded-lg tactile-inset flex items-center justify-center case-accent-text">
-                01
-              </span>
-              <span>Problem Statement</span>
-            </div>
-            <p className="text-sm text-foreground/90 leading-relaxed">
-              {project.overview.problemStatement}
-            </p>
-          </div>
-
-          <div className="tactile-card rounded-2xl p-5 sm:p-6 space-y-2.5 min-w-0">
-            <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-              <span className="w-6 h-6 rounded-lg tactile-inset flex items-center justify-center case-accent-text">
-                <Lightbulb className="w-3.5 h-3.5" />
-              </span>
-              <span>Product Vision</span>
-            </div>
-            <p className="text-sm text-foreground/90 leading-relaxed">
-              {project.overview.vision}
-            </p>
-          </div>
-
-          <div className="tactile-card rounded-2xl p-5 sm:p-6 space-y-2.5 min-w-0">
-            <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-              <span className="w-6 h-6 rounded-lg tactile-inset flex items-center justify-center case-accent-text">
-                <Layers className="w-3.5 h-3.5" />
-              </span>
-              <span>Engineered Solution</span>
-            </div>
-            <p className="text-sm text-foreground/90 leading-relaxed">
-              {project.overview.solution}
-            </p>
-          </div>
+          {[
+            {
+              step: "01",
+              title: "Problem Statement",
+              icon: AlertTriangle,
+              body: project.overview.problemStatement,
+              accent: false,
+            },
+            {
+              step: "02",
+              title: "Product Vision",
+              icon: Lightbulb,
+              body: project.overview.vision,
+              accent: false,
+            },
+            {
+              step: "03",
+              title: "Engineered Solution",
+              icon: Layers,
+              body: project.overview.solution,
+              accent: true,
+            },
+          ].map((pillar) => {
+            const Icon = pillar.icon;
+            const toplineClass = pillar.accent
+              ? project.themeVariant === "code2crack"
+                ? "card-topline-cyan"
+                : "card-topline-gold"
+              : "";
+            return (
+              <div
+                key={pillar.step}
+                className={`tactile-card tactile-card-interactive luminous-sheen rounded-2xl overflow-hidden flex flex-col min-w-0 ${toplineClass}`}
+              >
+                <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-[var(--surface-border)] bg-[var(--surface-canvas)]">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="px-2 py-0.5 rounded-md case-accent-pill font-mono text-[10.5px] font-bold tabular-nums shrink-0">
+                      {pillar.step}
+                    </span>
+                    <h3 className="font-heading text-base font-bold text-foreground truncate">
+                      {pillar.title}
+                    </h3>
+                  </div>
+                  <span className="w-7 h-7 rounded-lg tactile-inset flex items-center justify-center shrink-0">
+                    <Icon className="w-3.5 h-3.5 case-accent-text" />
+                  </span>
+                </div>
+                <div className="p-5 sm:p-6 flex-1">
+                  <p className="text-sm text-foreground/85 leading-[1.68]">
+                    {pillar.body}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* Independent End-to-End Ownership Matrix */}
-        <div className="tactile-card rounded-3xl overflow-hidden">
+        <div
+          className={`tactile-card rounded-3xl overflow-hidden ${
+            project.themeVariant === "code2crack" ? "card-topline-cyan" : "card-topline-gold"
+          }`}
+        >
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 border-b border-[var(--surface-border)] bg-[var(--surface-canvas)]">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-9 h-9 rounded-xl tactile-inset flex items-center justify-center shrink-0">

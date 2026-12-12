@@ -2,12 +2,13 @@ import type { CaseStudyData } from "./types";
 
 import overviewImg from "@/assets/case-studies/code2crack/c2c-overview.png";
 import showcaseImg from "@/assets/case-studies/code2crack/c2c-showcase.png";
-import ariaImg from "@/assets/case-studies/code2crack/c2c-aria.png";
-import roadmapsImg from "@/assets/case-studies/code2crack/c2c-roadmaps.png";
-import problemsImg from "@/assets/case-studies/code2crack/c2c-problems.png";
-import editorImg from "@/assets/case-studies/code2crack/c2c-editor.png";
-import tutorialsImg from "@/assets/case-studies/code2crack/c2c-tutorials.png";
-import securityImg from "@/assets/case-studies/code2crack/c2c-security.png";
+import ariaImg from "@/assets/case-studies/code2crack/c2c-aria.webp";
+import roadmapsImg from "@/assets/case-studies/code2crack/c2c-roadmaps.webp";
+import problemsImg from "@/assets/case-studies/code2crack/c2c-problems.webp";
+import editorImg from "@/assets/case-studies/code2crack/c2c-editor.webp";
+import tutorialsImg from "@/assets/case-studies/code2crack/c2c-tutorials.webp";
+import securityImg from "@/assets/case-studies/code2crack/c2c-security.webp";
+import analyticsImg from "@/assets/case-studies/code2crack/c2c-analytics.webp";
 
 export const code2crackCaseStudy: CaseStudyData = {
   id: "code2crack",
@@ -28,12 +29,11 @@ export const code2crackCaseStudy: CaseStudyData = {
     statusBadge: "Live Production Platform",
     ownershipBadge: "100% Independent End-to-End Development",
     roleLabel: "Founder | Product Architect | Full-Stack & AI Engineer",
-    headline:
-      "Engineering an Intelligent Learning Ecosystem for the Next Generation of Developers.",
+    headline: "Intelligent Learning Ecosystem for Developers.",
     subheadline:
       "AI-Powered Multi-Tenant Learning & Developer Ecosystem",
     overview:
-      "An independently engineered, full-stack EdTech platform designed to bring structured technical learning, coding practice, performance analytics, dedicated code execution, and AI-powered mentorship into one unified ecosystem.",
+      "An independently engineered, full-stack EdTech platform uniting structured roadmaps, large-scale coding practice, Judge0 execution, and AI-powered RAG mentorship.",
     screenshot: {
       src: overviewImg,
       alt: "Code2Crack main landing and platform overview interface",
@@ -654,18 +654,13 @@ export const code2crackCaseStudy: CaseStudyData = {
         "Architecture whitepaper documenting server-authoritative timers, zero-kernel lockdown sandboxing, HMAC attestation, and audit logs.",
     },
     {
-      id: "c2c-analytics-placeholder",
+      id: "c2c-analytics",
       title: "Authenticated Multi-Tenant & Progress Analytics",
       category: "Admin & Learner Analytics",
-      alt: "Placeholder for authenticated Code2Crack batch analytics and student progress view",
+      src: analyticsImg,
+      alt: "Code2Crack batch analytics and student progress dashboard",
       caption:
-        "Protected behind authenticated student and faculty sign-in; live screenshots can be attached directly from an admin session.",
-      placeholder: {
-        title: "Authenticated Analytics & Admin Dashboard",
-        neededAsset: "src/assets/case-studies/code2crack/c2c-analytics.png",
-        description:
-          "Capture authenticated StudentProgress (/progress) or BatchAnalytics (/admin/analytics) screenshot after signing in to showcase real-time learner charts and multi-tenant admin tables.",
-      },
+        "Multi-tenant admin and learner progress analytics interface displaying batch performance, completion trends, and coding activity.",
     },
   ],
   homepageCard: {

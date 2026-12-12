@@ -3,7 +3,7 @@ import { Briefcase, BookOpen, Users, Rocket, GraduationCap } from "lucide-react"
 import { AnimatedMetricValue } from "@/components/ui/tactile-primitives";
 
 const metrics = [
-  { icon: Briefcase, value: "7+", label: "Years Experience" },
+  { icon: Briefcase, value: "8+", label: "Years Experience" },
   { icon: BookOpen, value: "6", label: "Publications" },
   { icon: Users, value: "10K+", label: "Users Served" },
   { icon: Rocket, value: "2", label: "Live Products" },

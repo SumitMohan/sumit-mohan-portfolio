@@ -11,6 +11,7 @@ interface BrowserFrameProps {
   className?: string;
   enableLightbox?: boolean;
   priority?: boolean;
+  surface?: "default" | "dark";
 }
 
 export const BrowserFrame = ({
@@ -21,19 +22,31 @@ export const BrowserFrame = ({
   className,
   enableLightbox = true,
   priority = false,
+  surface = "default",
 }: BrowserFrameProps) => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const isDark = surface === "dark";
 
   return (
     <>
       <figure
         className={cn(
-          "group relative rounded-2xl border border-[var(--case-accent-border,var(--status-emerald-border))] ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-[var(--surface-card)] shadow-[var(--shadow-card)] hover:border-[var(--case-accent-ink,var(--status-emerald-ink))]/60 hover:shadow-[var(--shadow-card-hover)] transition-all duration-300 overflow-hidden",
+          "group relative rounded-2xl border transition-all duration-300 overflow-hidden",
+          isDark
+            ? "border-[var(--case-hero-border)] ring-1 ring-inset ring-white/10 bg-[#0b1222]/95 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] hover:border-[var(--case-hero-accent)]/60"
+            : "border-[var(--case-accent-border,var(--status-emerald-border))] ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-[var(--surface-card)] shadow-[var(--shadow-card)] hover:border-[var(--case-accent-ink,var(--status-emerald-ink))]/60 hover:shadow-[var(--shadow-card-hover)]",
           className
         )}
       >
         {/* Browser Chrome Bar */}
-        <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[var(--surface-border)] bg-[var(--surface-recessed)]">
+        <div
+          className={cn(
+            "flex items-center justify-between gap-2 px-3.5 py-2.5 border-b",
+            isDark
+              ? "border-white/10 bg-[#10192d]/95"
+              : "border-[var(--surface-border)] bg-[var(--surface-recessed)]"
+          )}
+        >
           <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
@@ -41,7 +54,14 @@ export const BrowserFrame = ({
           </div>
 
           {urlLabel && (
-            <div className="px-2.5 py-0.5 rounded-md border border-[var(--surface-border)] bg-[var(--surface-card)] font-mono text-[10px] text-muted-foreground truncate max-w-[200px] sm:max-w-xs">
+            <div
+              className={cn(
+                "px-2.5 py-0.5 rounded-md border font-mono text-[10px] truncate max-w-[200px] sm:max-w-xs",
+                isDark
+                  ? "border-white/15 bg-[#070c17]/90 text-slate-300"
+                  : "border-[var(--surface-border)] bg-[var(--surface-card)] text-muted-foreground"
+              )}
+            >
               {urlLabel}
             </div>
           )}
@@ -50,7 +70,12 @@ export const BrowserFrame = ({
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="inline-flex items-center gap-1 text-[10.5px] font-mono font-semibold text-muted-foreground hover:text-foreground transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded px-1.5 py-0.5"
+              className={cn(
+                "inline-flex items-center gap-1 text-[10.5px] font-mono font-semibold transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded px-1.5 py-0.5",
+                isDark
+                  ? "text-slate-300 hover:text-white"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
               aria-label={`Inspect ${alt} full size`}
             >
               <Maximize2 className="w-3 h-3" />
@@ -70,6 +95,7 @@ export const BrowserFrame = ({
           onClick={enableLightbox ? () => setLightboxOpen(true) : undefined}
         >
           <img
+            key={src}
             src={src}
             alt={alt}
             loading={priority ? "eager" : "lazy"}
@@ -78,7 +104,14 @@ export const BrowserFrame = ({
         </div>
 
         {caption && (
-          <figcaption className="px-4 py-2.5 border-t border-[var(--surface-border)] bg-[var(--surface-card)] text-xs text-muted-foreground leading-relaxed">
+          <figcaption
+            className={cn(
+              "px-4 py-2.5 border-t text-xs leading-relaxed",
+              isDark
+                ? "border-white/10 bg-[#0d1527]/95 text-slate-300/90"
+                : "border-[var(--surface-border)] bg-[var(--surface-card)] text-muted-foreground"
+            )}
+          >
             {caption}
           </figcaption>
         )}

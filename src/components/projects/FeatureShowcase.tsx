@@ -37,8 +37,12 @@ export const FeatureShowcase = ({ project }: FeatureShowcaseProps) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.42, delay: capIdx % 2 === 0 ? 0 : 0.06 }}
-                className={`tactile-card rounded-3xl overflow-hidden ${
-                  cap.emphasis ? "ring-1 ring-[var(--case-accent-border)]" : ""
+                className={`tactile-card tactile-card-interactive luminous-sheen rounded-3xl overflow-hidden ${
+                  cap.emphasis
+                    ? project.themeVariant === "code2crack"
+                      ? "card-topline-cyan ring-1 ring-[var(--case-accent-border)]"
+                      : "card-topline-gold ring-1 ring-[var(--case-accent-border)]"
+                    : ""
                 }`}
               >
                 {/* Capability Header Strip */}

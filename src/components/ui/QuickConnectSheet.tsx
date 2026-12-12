@@ -39,7 +39,7 @@ export const QuickConnectSheet = ({ open, onOpenChange }: QuickConnectSheetProps
   const handleCopySummary = async () => {
     const summary = [
       "Sumit Mohan - Principal GenAI & AI Systems Architect",
-      "7+ Yrs Experience | PhD Candidate (ML) | Creator of Astromology.com & Code2Crack.com",
+      "8+ Yrs Experience | PhD Candidate (ML) | Creator of Astromology.com & Code2Crack.com",
       "Email: sumitmohan91@gmail.com",
       "Portfolio: https://sumitmohan.com",
       "LinkedIn: https://www.linkedin.com/in/sumit-mohan-dsa-expert/",
@@ -85,7 +85,7 @@ export const QuickConnectSheet = ({ open, onOpenChange }: QuickConnectSheetProps
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-baseline gap-2">
               <span className="font-sans text-3xl sm:text-[2rem] font-bold ink-emerald tabular-nums tracking-tight">
-                7+ Yrs
+                8+ Yrs
               </span>
               <span className="text-xs font-mono text-muted-foreground">
                 AI architecture

@@ -51,7 +51,7 @@ const HeroSection = () => {
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
               <StatusPill tone="emerald" pulse>
-                Open to Senior GenAI &amp; AI Architect Roles
+                Open to GenAI Engineer, AI Architect &amp; Tech Leadership Roles
               </StatusPill>
             </motion.div>
 

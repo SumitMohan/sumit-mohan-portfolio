@@ -29,7 +29,7 @@ const Index = () => {
         <title>Sumit Mohan | Principal GenAI &amp; AI Systems Architect</title>
         <meta
           name="description"
-          content="Sumit Mohan - Principal GenAI & AI Systems Architect with 7+ years building production RAG pipelines, autonomous agents, and scalable AI platforms. Creator of Astromology.com and Code2Crack."
+          content="Sumit Mohan - Principal GenAI & AI Systems Architect with 8+ years building production RAG pipelines, autonomous agents, and scalable AI platforms. Creator of Astromology.com and Code2Crack."
         />
         <meta
           name="keywords"

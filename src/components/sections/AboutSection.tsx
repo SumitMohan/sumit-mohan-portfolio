@@ -143,7 +143,7 @@ const AboutSection = () => {
                     />
                   </span>
                   <span className="text-xs font-mono font-bold text-foreground">
-                    Open to AI / GenAI Roles
+                    Open to GenAI, AI Architect &amp; Tech Leadership
                   </span>
                 </div>
               </div>

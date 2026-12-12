@@ -34,7 +34,9 @@ export const EngineeringChallenges = ({ project }: EngineeringChallengesProps) =
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.42, delay: idx * 0.06 }}
-              className="tactile-card tactile-card-interactive rounded-3xl overflow-hidden flex flex-col min-w-0"
+              className={`tactile-card tactile-card-interactive luminous-sheen rounded-3xl overflow-hidden flex flex-col min-w-0 ${
+                project.themeVariant === "code2crack" ? "card-topline-cyan" : "card-topline-gold"
+              }`}
             >
               <div className="flex items-center justify-between gap-2 px-5 sm:px-6 py-3.5 border-b border-[var(--surface-border)] bg-[var(--surface-canvas)]">
                 <span className="font-mono text-[11px] font-bold case-accent-text tabular-nums">

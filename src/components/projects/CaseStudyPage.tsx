@@ -64,7 +64,7 @@ export const CaseStudyPage = ({ project }: CaseStudyPageProps) => {
         <BackToTop />
         <Header />
 
-        <main id="main-content" className={themeClass}>
+        <main id="main-content" key={project.id} className={themeClass}>
           <ProjectHero project={project} />
           <ProjectOverview project={project} />
           <SectionDivider />
