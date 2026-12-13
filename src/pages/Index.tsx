@@ -9,7 +9,6 @@ import ExperienceSection from "@/components/sections/ExperienceSection";
 import TechToolkitSection from "@/components/sections/AcademicLeadershipSection";
 import PublicationsSection from "@/components/sections/PublicationsSection";
 import AchievementsSection from "@/components/sections/AchievementsSection";
-import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import CTASection from "@/components/sections/CTASection";
 import Footer from "@/components/sections/Footer";
 import TrustSection from "@/components/sections/TrustSection";
@@ -77,8 +76,6 @@ const Index = () => {
           <PublicationsSection />
           <SectionDivider />
           <AchievementsSection />
-          <SectionDivider />
-          <TestimonialsSection />
           <SectionDivider />
           <CTASection />
         </main>

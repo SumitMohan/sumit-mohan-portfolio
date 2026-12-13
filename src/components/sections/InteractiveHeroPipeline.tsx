@@ -22,7 +22,7 @@ interface PipelineStep {
   description: string;
   highlights: string[];
   icon: typeof Code2;
-  tech: string;
+  tech: string[];
 }
 
 interface OutputBlock {
@@ -70,7 +70,7 @@ const scenarios: PipelineScenario[] = [
           "Algorithm complexity analysis",
         ],
         icon: Code2,
-        tech: "Monaco · Pyodide · WASM",
+        tech: ["Monaco Editor", "Pyodide", "WebAssembly", "SQL WASM"],
       },
       {
         title: "Vision-Based AI Proctoring",
@@ -84,7 +84,7 @@ const scenarios: PipelineScenario[] = [
           "Suspicion scoring",
         ],
         icon: ShieldCheck,
-        tech: "TensorFlow.js · FaceMesh · COCO-SSD",
+        tech: ["TensorFlow.js", "MediaPipe", "COCO-SSD"],
       },
       {
         title: "LLM & Real-Time Voice Intelligence",
@@ -99,7 +99,7 @@ const scenarios: PipelineScenario[] = [
           "Adaptive request handling",
         ],
         icon: Cpu,
-        tech: "Groq · GPT-OSS-120B · Whisper",
+        tech: ["GPT-OSS", "Qwen", "DeepSeek"],
       },
       {
         title: "Multi-Tenant & Offline-First Architecture",
@@ -113,7 +113,7 @@ const scenarios: PipelineScenario[] = [
           "Data continuity workflows",
         ],
         icon: Layers,
-        tech: "Supabase · Electron · Dexie.js",
+        tech: ["Supabase", "Electron", "Dexie.js"],
       },
     ],
     resultBadge: "Execution Result",
@@ -160,7 +160,7 @@ const scenarios: PipelineScenario[] = [
           "Chaldean and Pythagorean numerology",
         ],
         icon: Compass,
-        tech: "Swiss Ephemeris · Domain Calculation Engines",
+        tech: ["Swiss Ephemeris", "Kundli Engines"],
       },
       {
         title: "OpenAI Embeddings & Semantic Processing",
@@ -175,7 +175,7 @@ const scenarios: PipelineScenario[] = [
           "LRU embedding cache",
         ],
         icon: Brain,
-        tech: "OpenAI · 1536-Dimensional Embeddings",
+        tech: ["OpenAI", "1536-dim Embeddings"],
       },
       {
         title: "pgvector Hybrid RAG & Retrieval",
@@ -191,7 +191,7 @@ const scenarios: PipelineScenario[] = [
           "Classical knowledge-source grounding",
         ],
         icon: Database,
-        tech: "Supabase pgvector · RRF · Cohere Rerank",
+        tech: ["Supabase pgvector", "RRF", "Cohere Rerank"],
       },
       {
         title: "Real-Time AI Streaming & Validation",
@@ -207,7 +207,7 @@ const scenarios: PipelineScenario[] = [
           "English and Hindi response generation",
         ],
         icon: Zap,
-        tech: "Deno Edge · Groq · Gemini · SSE",
+        tech: ["Deno Edge", "Groq", "Gemini", "SSE"],
       },
     ],
     resultBadge: "Execution Result",
@@ -318,7 +318,6 @@ export const InteractiveHeroPipeline = () => {
               {currentScenario.steps.map((step, idx) => {
                 const StepIcon = step.icon;
                 const isLast = idx === currentScenario.steps.length - 1;
-                const stageProgress = (idx + 1) * 25;
                 return (
                   <div
                     key={`${currentScenario.id}-${idx}`}
@@ -368,30 +367,20 @@ export const InteractiveHeroPipeline = () => {
                         ))}
                       </ul>
 
-                      {/* Progress Bar + Technology Pill */}
+                      {/* Technology Chips */}
                       <div className="pt-3 border-t border-[var(--surface-border)] space-y-2">
-                        <div className="w-full h-1.5 rounded-full bg-[var(--status-emerald-bg)] overflow-hidden">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            animate={{ width: `${stageProgress}%` }}
-                            transition={{
-                              duration: 0.75,
-                              delay: 0.1 + idx * 0.08,
-                              ease: [0.22, 1, 0.36, 1],
-                            }}
-                            className="h-full rounded-full progress-beam"
-                            style={{
-                              backgroundColor: "var(--status-emerald-ink)",
-                            }}
-                          />
-                        </div>
-                        <div className="flex flex-col gap-1">
-                          <span className="text-[9.5px] font-mono uppercase tracking-wider text-muted-foreground">
-                            Technology
-                          </span>
-                          <span className="inline-flex items-center w-fit text-[10.5px] font-mono font-semibold px-2.5 py-1 rounded-lg pill-emerald max-w-full whitespace-normal break-words leading-snug">
-                            {step.tech}
-                          </span>
+                        <span className="block text-[9.5px] font-mono uppercase tracking-wider text-muted-foreground">
+                          Technology
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {step.tech.map((chip) => (
+                            <span
+                              key={chip}
+                              className="inline-flex items-center px-2 py-0.5 rounded-lg pill-emerald text-[10px] font-mono font-semibold leading-snug"
+                            >
+                              {chip}
+                            </span>
+                          ))}
                         </div>
                       </div>
                     </motion.div>

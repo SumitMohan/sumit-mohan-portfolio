@@ -19,7 +19,7 @@ export const astromologyCaseStudy: CaseStudyData = {
   name: "Astromology",
   liveUrl: "https://astromology.com/",
   domainDisplay: "astromology.com",
-  category: "AI-Powered Astrology & Computational Intelligence Platform",
+  category: "Computational Astrology & AI",
   themeVariant: "astromology",
   seo: {
     title: "Astromology - AI & Computational Astrology Platform | Sumit Mohan",

@@ -4,8 +4,6 @@ import {
   Cloud,
   Cpu,
   FileText,
-  Layers,
-  Mail,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -13,10 +11,9 @@ import { StatusPill } from "@/components/ui/tactile-primitives";
 import { HeroProfileCard } from "@/components/sections/HeroProfileCard";
 
 const coreCapabilities = [
-  { icon: Cpu, label: "End-to-End AI Engineering" },
   { icon: BrainCircuit, label: "LLMs & RAG" },
-  { icon: Layers, label: "Full-Stack Architecture" },
-  { icon: Cloud, label: "Oracle Cloud" },
+  { icon: Cpu, label: "AI Engineering" },
+  { icon: Cloud, label: "Cloud Architecture" },
 ];
 
 const HeroSection = () => {
@@ -27,63 +24,68 @@ const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 md:pb-20 overflow-hidden bg-background transition-colors duration-300"
+      className="relative pt-24 pb-10 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16 overflow-hidden bg-background transition-colors duration-300"
     >
-      {/* Subtle Architectural Paper Grid & Soft Ambient Orbs */}
-      <div className="absolute inset-0 paper-grid opacity-60 pointer-events-none [mask-image:radial-gradient(ellipse_80%_70%_at_50%_30%,#000_40%,transparent_100%)]" />
+      {/* Subtle Architectural Paper Grid & Soft Ambient Glow */}
+      <div className="absolute inset-0 paper-grid opacity-55 pointer-events-none [mask-image:radial-gradient(ellipse_80%_70%_at_50%_30%,#000_40%,transparent_100%)]" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[6%] w-[360px] sm:w-[520px] h-[360px] sm:h-[520px] rounded-full blur-3xl opacity-35 dark:opacity-20 animate-aurora-drift"
+        className="pointer-events-none absolute -top-24 right-[6%] w-[320px] sm:w-[480px] h-[320px] sm:h-[480px] rounded-full blur-3xl opacity-30 dark:opacity-20"
         style={{
           background:
-            "radial-gradient(circle, rgba(14, 122, 64, 0.2) 0%, rgba(222, 200, 127, 0.12) 55%, transparent 72%)",
+            "radial-gradient(circle, rgba(14, 122, 64, 0.18) 0%, rgba(222, 200, 127, 0.1) 55%, transparent 72%)",
         }}
       />
 
-      <div className="section-container relative z-10">
-        <div className="grid lg:grid-cols-[minmax(0,1.16fr)_minmax(0,0.94fr)] gap-8 xl:gap-10 items-center">
-          {/* Left Column: Core Positioning, Narrative, CTAs & Technical Badges */}
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-7 sm:gap-9 lg:gap-10 items-center">
+          {/* Left Column: Core Positioning, Headline, Short Description, 2 CTAs & 3 Badges */}
           <div className="flex flex-col items-start text-left space-y-5 sm:space-y-6 min-w-0">
-            {/* Availability Status Pill */}
+            {/* Availability Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="max-w-full"
             >
-              <StatusPill tone="emerald" pulse>
-                Open to GenAI Engineer, AI Architect &amp; Tech Leadership Roles
+              <StatusPill
+                tone="emerald"
+                pulse
+                className="max-w-full whitespace-normal text-left leading-snug text-[10px] sm:text-[11px]"
+              >
+                OPEN TO GENAI &amp; TECHNOLOGY LEADERSHIP ROLES
               </StatusPill>
             </motion.div>
 
-            {/* Editorial Headline & Overview Description */}
+            {/* Editorial Headline & Concise Description */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.06, ease: "easeOut" }}
-              className="space-y-4"
+              transition={{ duration: 0.45, delay: 0.05, ease: "easeOut" }}
+              className="space-y-3.5 sm:space-y-4 w-full"
             >
-              <h1 className="font-heading text-[1.72rem] sm:text-[2.15rem] md:text-[2.38rem] lg:text-[2.3rem] xl:text-[2.56rem] font-semibold tracking-[-0.024em] leading-[1.1] text-foreground">
+              <h1 className="font-heading text-[clamp(2.125rem,4.1vw,2.75rem)] font-semibold tracking-[-0.024em] leading-[1.1] text-foreground">
                 <span className="block">Engineering Intelligent Systems.</span>
                 <span className="block mt-1 ink-shimmer-emerald">
                   From Research to Production.
                 </span>
               </h1>
 
-              <p className="text-muted-foreground text-[15px] sm:text-base lg:text-[17px] max-w-2xl leading-relaxed font-normal">
-                GenAI Engineer, Researcher &amp; Independent Product Builder with 8+ years of experience architecting and engineering intelligent systems. I independently build end-to-end AI products, combining LLMs, RAG, computational intelligence, full-stack engineering and cloud infrastructure to transform complex ideas into production-ready platforms.
+              <p className="text-muted-foreground text-[clamp(0.9375rem,1.35vw,1.0625rem)] max-w-[46ch] leading-[1.6] font-normal">
+                Building production-ready AI products through GenAI, full-stack engineering and cloud architecture.
               </p>
             </motion.div>
 
-            {/* Tiered Action Buttons */}
+            {/* Two Primary Actions */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.14, ease: "easeOut" }}
-              className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto pt-1"
+              transition={{ duration: 0.4, delay: 0.1, ease: "easeOut" }}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-0.5"
             >
               <Button
                 size="lg"
-                className="btn-obsidian h-11 px-5 sm:px-6 rounded-2xl text-sm font-semibold w-full sm:w-auto"
+                className="btn-obsidian h-12 sm:h-11 px-6 rounded-2xl text-sm font-semibold w-full sm:w-auto"
                 onClick={() => scrollToSection("projects")}
               >
                 <span>Explore My Work</span>
@@ -94,7 +96,7 @@ const HeroSection = () => {
                 asChild
                 size="lg"
                 variant="outline"
-                className="premium-outline-btn luminous-sheen h-11 px-5 sm:px-6 rounded-2xl text-sm font-semibold w-full sm:w-auto"
+                className="premium-outline-btn luminous-sheen h-12 sm:h-11 px-6 rounded-2xl text-sm font-semibold w-full sm:w-auto"
               >
                 <a
                   href="/Resume.pdf"
@@ -106,54 +108,40 @@ const HeroSection = () => {
                   <span>Download Resume</span>
                 </a>
               </Button>
-
-              <Button
-                size="lg"
-                variant="ghost"
-                className="h-11 px-4 rounded-2xl border border-[var(--status-emerald-border)] ring-1 ring-inset ring-white/50 dark:ring-white/5 bg-[var(--surface-canvas)] text-sm font-semibold text-muted-foreground hover:text-foreground hover:bg-[var(--surface-hover)] hover:border-[var(--status-emerald-ink)]/60 shadow-xs w-full sm:w-auto transition-all"
-                onClick={() => scrollToSection("contact")}
-              >
-                <Mail className="w-4 h-4 ink-emerald" />
-                <span>Let&apos;s Connect</span>
-              </Button>
             </motion.div>
 
-            {/* Representative Engineering Capability Badges */}
+            {/* Three Compact Technology Highlights */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.2, ease: "easeOut" }}
-              className="pt-1 w-full"
+              transition={{ duration: 0.4, delay: 0.15, ease: "easeOut" }}
+              className="pt-0.5 w-full"
             >
               <div className="flex flex-wrap items-center gap-2">
-                {coreCapabilities.map((item, i) => {
+                {coreCapabilities.map((item) => {
                   const IconComponent = item.icon;
                   return (
-                    <motion.div
+                    <div
                       key={item.label}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3, delay: 0.24 + i * 0.04 }}
-                      whileHover={{ y: -2 }}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl tactile-card tactile-card-interactive text-xs font-semibold text-foreground cursor-default"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl tactile-card text-[11px] sm:text-xs font-semibold text-foreground"
                     >
                       <span className="w-5 h-5 rounded-md tactile-inset ring-1 ring-[var(--status-emerald-border)] flex items-center justify-center shrink-0">
                         <IconComponent className="w-3 h-3 ink-emerald" />
                       </span>
-                      <span>{item.label}</span>
-                    </motion.div>
+                      <span className="whitespace-nowrap">{item.label}</span>
+                    </div>
                   );
                 })}
               </div>
             </motion.div>
           </div>
 
-          {/* Right Column: Engineering Profile & Product Ownership Card */}
+          {/* Right Column: Engineering Profile Card */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.16, ease: "easeOut" }}
-            className="min-w-0"
+            transition={{ duration: 0.5, delay: 0.12, ease: "easeOut" }}
+            className="min-w-0 w-full"
           >
             <HeroProfileCard />
           </motion.div>

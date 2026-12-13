@@ -44,7 +44,7 @@ const CTASection = () => {
           {/* Top Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8 py-4 border-b border-[var(--surface-border)] bg-[var(--surface-canvas)]/70">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
-              10 / Let&apos;s Connect
+              09 / Let&apos;s Connect
             </span>
             <StatusPill tone="emerald" pulse>
               Responds within 24h

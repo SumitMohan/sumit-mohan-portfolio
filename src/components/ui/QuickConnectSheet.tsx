@@ -15,7 +15,6 @@ import {
   MessageCircle,
   Share2,
   X,
-  Trophy,
 } from "lucide-react";
 import { toast } from "sonner";
 import { StatusPill, TactileActionRow } from "@/components/ui/tactile-primitives";
@@ -38,8 +37,8 @@ export const QuickConnectSheet = ({ open, onOpenChange }: QuickConnectSheetProps
 
   const handleCopySummary = async () => {
     const summary = [
-      "Sumit Mohan - Principal GenAI & AI Systems Architect",
-      "8+ Yrs Experience | PhD Candidate (ML) | Creator of Astromology.com & Code2Crack.com",
+      "Sumit Mohan - Technology & Training Leader | GenAI Engineer | AI Systems Architect",
+      "8+ Yrs Experience | Ph.D. in Machine Learning | Founder of Code2Crack & Astromology",
       "Email: sumitmohan91@gmail.com",
       "Portfolio: https://sumitmohan.com",
       "LinkedIn: https://www.linkedin.com/in/sumit-mohan-dsa-expert/",
@@ -53,16 +52,16 @@ export const QuickConnectSheet = ({ open, onOpenChange }: QuickConnectSheetProps
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-1.5rem)] max-w-md p-0 gap-0 rounded-3xl border border-[var(--surface-border)] bg-[var(--surface-card)] shadow-[var(--shadow-sheet)] overflow-hidden [&>button]:hidden">
+      <DialogContent className="w-[calc(100vw-1.5rem)] max-w-md max-h-[90dvh] flex flex-col p-0 gap-0 rounded-3xl border border-[var(--status-emerald-border)] bg-[var(--surface-card)] shadow-[var(--shadow-sheet)] overflow-hidden [&>button]:hidden">
         {/* Top sheet drag indicator */}
-        <div className="flex justify-center pt-3 pb-1">
+        <div className="flex justify-center pt-3 pb-1 shrink-0">
           <div className="w-10 h-1 rounded-full bg-[var(--surface-border-strong)]" />
         </div>
 
         {/* Sheet Header */}
-        <div className="flex items-center justify-between px-5 sm:px-6 pt-2 pb-4 border-b border-[var(--surface-border)]">
-          <div>
-            <DialogTitle className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 pt-2 pb-3.5 border-b border-[var(--surface-border)] shrink-0">
+          <div className="min-w-0">
+            <DialogTitle className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground truncate">
               Connect &amp; Share Profile
             </DialogTitle>
             <DialogDescription className="sr-only">
@@ -72,27 +71,26 @@ export const QuickConnectSheet = ({ open, onOpenChange }: QuickConnectSheetProps
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="w-8 h-8 rounded-full tactile-inset flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="w-8 h-8 rounded-full tactile-inset flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label="Close connect sheet"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Sheet Body */}
-        <div className="p-5 sm:p-6 space-y-5">
-          {/* Hero Metric Summary Row */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-baseline gap-2">
-              <span className="font-sans text-3xl sm:text-[2rem] font-bold ink-emerald tabular-nums tracking-tight">
-                8+ Yrs
-              </span>
-              <span className="text-xs font-mono text-muted-foreground">
-                AI architecture
-              </span>
+        {/* Scrollable Sheet Body */}
+        <div className="p-4 sm:p-6 space-y-4 overflow-y-auto">
+          {/* Compact Profile Identity Card */}
+          <div className="rounded-2xl border border-[var(--status-emerald-border)] bg-[var(--surface-canvas)] px-4 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
+            <div className="min-w-0">
+              <div className="font-heading text-lg font-bold text-foreground leading-tight">
+                Sumit Mohan
+              </div>
+              <div className="text-[11px] font-mono text-muted-foreground mt-0.5">
+                8+ Yrs · GenAI &amp; AI Architecture
+              </div>
             </div>
-            <StatusPill tone="emerald" pulse>
-              <Trophy className="w-3 h-3" />
+            <StatusPill tone="emerald" pulse className="text-[10px]">
               Available Now
             </StatusPill>
           </div>
@@ -102,7 +100,7 @@ export const QuickConnectSheet = ({ open, onOpenChange }: QuickConnectSheetProps
             <TactileActionRow
               icon={FileText}
               label="Download Resume (PDF)"
-              sublabel="Updated CV & System Architecture Summary"
+              sublabel="Updated CV & Architecture Summary"
               href="/Resume.pdf"
               external
             />
@@ -110,7 +108,7 @@ export const QuickConnectSheet = ({ open, onOpenChange }: QuickConnectSheetProps
             <TactileActionRow
               icon={copiedSummary ? Check : Share2}
               label={copiedSummary ? "Profile Summary Copied" : "Copy Profile Summary"}
-              sublabel="Shareable text card for recruiters & teams"
+              sublabel="Quick summary for recruiters"
               onClick={handleCopySummary}
               trailing={
                 copiedSummary ? (
@@ -138,7 +136,7 @@ export const QuickConnectSheet = ({ open, onOpenChange }: QuickConnectSheetProps
               href="mailto:sumitmohan91@gmail.com"
             />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div className="grid grid-cols-2 gap-2.5 pt-0.5">
               <TactileActionRow
                 icon={Linkedin}
                 label="LinkedIn"

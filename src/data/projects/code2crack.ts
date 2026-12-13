@@ -17,7 +17,7 @@ export const code2crackCaseStudy: CaseStudyData = {
   name: "Code2Crack",
   liveUrl: "https://code2crack.com/",
   domainDisplay: "code2crack.com",
-  category: "AI-Powered EdTech SaaS Platform",
+  category: "AI-Powered EdTech SaaS",
   themeVariant: "code2crack",
   seo: {
     title: "Code2Crack - AI-Powered EdTech SaaS Platform | Sumit Mohan",

@@ -447,14 +447,16 @@ export const TactileActionRow = ({
 }: TactileActionRowProps) => {
   const inner = (
     <>
-      <div className="flex items-center gap-3.5 min-w-0 flex-1">
-        <div className="w-10 h-10 rounded-xl tactile-inset flex items-center justify-center shrink-0 text-foreground group-hover:scale-105 transition-transform">
+      <div className="flex items-center gap-3 min-w-0 flex-1">
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl tactile-inset flex items-center justify-center shrink-0 text-foreground group-hover:scale-105 transition-transform">
           <Icon className="w-4 h-4" />
         </div>
-        <div className="min-w-0 text-left">
-          <div className="text-sm font-bold text-foreground truncate">{label}</div>
+        <div className="min-w-0 flex-1 text-left">
+          <div className="text-[13px] sm:text-sm font-bold text-foreground leading-snug break-words">
+            {label}
+          </div>
           {sublabel && (
-            <div className="text-xs font-mono text-muted-foreground truncate mt-0.5">
+            <div className="text-[11px] sm:text-xs font-mono text-muted-foreground truncate mt-0.5">
               {sublabel}
             </div>
           )}
@@ -467,7 +469,7 @@ export const TactileActionRow = ({
   );
 
   const baseClass = cn(
-    "group w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl border border-[var(--status-emerald-border)] ring-1 ring-inset ring-white/50 dark:ring-white/5 bg-[var(--surface-card)] hover:bg-[var(--surface-hover)] hover:border-[var(--status-emerald-ink)]/60 shadow-xs transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    "group w-full min-w-0 flex items-center justify-between gap-2.5 sm:gap-3 px-3 sm:px-3.5 py-2.5 sm:py-3 rounded-2xl border border-[var(--status-emerald-border)] ring-1 ring-inset ring-white/50 dark:ring-white/5 bg-[var(--surface-card)] hover:bg-[var(--surface-hover)] hover:border-[var(--status-emerald-ink)]/60 shadow-xs transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
     className
   );
 
