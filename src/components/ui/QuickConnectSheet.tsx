@@ -41,7 +41,7 @@ export const QuickConnectSheet = ({ open, onOpenChange }: QuickConnectSheetProps
       "8+ Yrs Experience | Ph.D. in Machine Learning | Founder of Code2Crack & Astromology",
       "Email: sumitmohan91@gmail.com",
       "Portfolio: https://sumitmohan.com",
-      "LinkedIn: https://www.linkedin.com/in/sumit-mohan-dsa-expert/",
+      "LinkedIn: https://www.linkedin.com/in/sumit-mohan-ai-architect",
       "GitHub: https://github.com/SumitMohan",
     ].join("\n");
     await navigator.clipboard.writeText(summary);
@@ -140,7 +140,7 @@ export const QuickConnectSheet = ({ open, onOpenChange }: QuickConnectSheetProps
               <TactileActionRow
                 icon={Linkedin}
                 label="LinkedIn"
-                href="https://www.linkedin.com/in/sumit-mohan-dsa-expert/"
+                href="https://www.linkedin.com/in/sumit-mohan-ai-architect"
                 external
               />
               <TactileActionRow

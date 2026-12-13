@@ -146,7 +146,7 @@ const TestimonialsSection = () => {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
               <a
-                href="https://www.linkedin.com/in/sumit-mohan-dsa-expert/"
+                href="https://www.linkedin.com/in/sumit-mohan-ai-architect"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-full btn-obsidian text-xs sm:text-sm font-semibold w-full sm:w-auto"

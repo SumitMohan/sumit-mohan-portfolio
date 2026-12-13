@@ -22,7 +22,7 @@ const Footer = () => {
     { icon: MessageCircle, href: "https://wa.me/919990562197", label: "WhatsApp" },
     {
       icon: Linkedin,
-      href: "https://www.linkedin.com/in/sumit-mohan-dsa-expert/",
+      href: "https://www.linkedin.com/in/sumit-mohan-ai-architect",
       label: "LinkedIn",
     },
     { icon: Github, href: "https://github.com/SumitMohan", label: "GitHub" },

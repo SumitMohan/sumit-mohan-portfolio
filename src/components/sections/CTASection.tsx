@@ -113,8 +113,8 @@ const CTASection = () => {
               <TactileActionRow
                 icon={Linkedin}
                 label="LinkedIn"
-                sublabel="/in/sumit-mohan-dsa-expert"
-                href="https://www.linkedin.com/in/sumit-mohan-dsa-expert/"
+                sublabel="/in/sumit-mohan-ai-architect"
+                href="https://www.linkedin.com/in/sumit-mohan-ai-architect"
                 external
               />
 
