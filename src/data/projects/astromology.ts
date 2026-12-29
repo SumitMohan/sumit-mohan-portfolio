@@ -1,7 +1,7 @@
 import type { CaseStudyData } from "./types";
 
 import overviewImg from "@/assets/case-studies/astromology/astro-overview.webp";
-import showcaseImg from "@/assets/case-studies/astromology/astro-showcase.png";
+import showcaseImg from "@/assets/case-studies/astromology/astro-showcase.webp";
 import kundliImg from "@/assets/case-studies/astromology/astro-kundli.webp";
 import numerologyImg from "@/assets/case-studies/astromology/astro-numerology.webp";
 import palmistryImg from "@/assets/case-studies/astromology/astro-palmistry.webp";
@@ -702,7 +702,7 @@ export const astromologyCaseStudy: CaseStudyData = {
       { label: "Kundli Engine", value: "Swiss Ephemeris" },
     ],
     coverImage: showcaseImg,
-    coverAlt: "Astromology computational astrology visual showcase featuring Vedic Kundli geometry, orbital rings, and transit curves",
+    coverAlt: "Astromology Light Theme studio showcase on a MacBook Pro displaying North Indian Diamond Kundli chart, Tara AI, 33+ Tools, 24+ Reports, Swiss Ephemeris, Numerology, Palmistry, Vaastu, and Namkaran",
   },
   siblingProject: {
     name: "Code2Crack",

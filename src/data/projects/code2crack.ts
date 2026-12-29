@@ -1,7 +1,7 @@
 import type { CaseStudyData } from "./types";
 
 import overviewImg from "@/assets/case-studies/code2crack/c2c-overview.png";
-import showcaseImg from "@/assets/case-studies/code2crack/c2c-showcase.png";
+import showcaseImg from "@/assets/case-studies/code2crack/c2c-showcase.webp";
 import ariaImg from "@/assets/case-studies/code2crack/c2c-aria.webp";
 import roadmapsImg from "@/assets/case-studies/code2crack/c2c-roadmaps.webp";
 import problemsImg from "@/assets/case-studies/code2crack/c2c-problems.webp";
@@ -682,7 +682,7 @@ export const code2crackCaseStudy: CaseStudyData = {
       { label: "Dedicated Execution", value: "Judge0" },
     ],
     coverImage: showcaseImg,
-    coverAlt: "Code2Crack visual showcase featuring code execution environment, RAG pipeline nodes, and performance analytics",
+    coverAlt: "Code2Crack Light Theme studio showcase on a MacBook Pro displaying 5,000+ Problems, 100+ Tutorials, 10,000+ Learners, Judge0 Engine, ARIA AI, DSA & SQL Tracks, and ML & GenAI Lab",
   },
   siblingProject: {
     name: "Astromology",
