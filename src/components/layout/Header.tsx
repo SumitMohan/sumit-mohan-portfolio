@@ -233,8 +233,8 @@ const Header = () => {
                 <div className="mt-3 pt-3 border-t border-[var(--surface-border)] space-y-2">
                   <TactileActionRow
                     icon={FileText}
-                    label="Download Resume"
-                    sublabel="PDF Overview"
+                    label="View Resume"
+                    sublabel="Open PDF in New Tab"
                     href="/Resume.pdf"
                     external
                   />

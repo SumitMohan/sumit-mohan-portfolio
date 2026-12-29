@@ -100,12 +100,11 @@ const HeroSection = () => {
               >
                 <a
                   href="/Resume.pdf"
-                  download="Sumit_Mohan_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <FileText className="w-4 h-4 text-muted-foreground" />
-                  <span>Download Resume</span>
+                  <span>View Resume</span>
                 </a>
               </Button>
             </motion.div>

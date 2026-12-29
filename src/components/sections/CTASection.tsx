@@ -68,10 +68,10 @@ const CTASection = () => {
                 <Button
                   size="lg"
                   className="btn-obsidian rounded-2xl h-11 px-6 text-sm font-semibold w-full sm:w-auto"
-                  onClick={() => window.open("/Resume.pdf", "_blank")}
+                  onClick={() => window.open("/Resume.pdf", "_blank", "noopener,noreferrer")}
                 >
                   <FileText className="h-4 w-4" />
-                  <span>Download Resume</span>
+                  <span>View Resume</span>
                   <ArrowUpRight className="h-4 w-4 opacity-75" />
                 </Button>
 

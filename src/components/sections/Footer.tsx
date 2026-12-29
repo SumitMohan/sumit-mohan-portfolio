@@ -90,7 +90,6 @@ const Footer = () => {
               </StatusPill>
               <a
                 href="/Resume.pdf"
-                download="Sumit_Mohan_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full tactile-card text-[11px] font-mono font-semibold text-foreground hover:border-[var(--status-emerald-ink)]/55 transition-colors"

@@ -99,8 +99,8 @@ export const QuickConnectSheet = ({ open, onOpenChange }: QuickConnectSheetProps
           <div className="space-y-2.5">
             <TactileActionRow
               icon={FileText}
-              label="Download Resume (PDF)"
-              sublabel="Updated CV & Architecture Summary"
+              label="View Resume (PDF)"
+              sublabel="Opens PDF in a new tab"
               href="/Resume.pdf"
               external
             />
